@@ -65,7 +65,26 @@ const path = require('path');
       propAct('visit', b.i); modalQ = []; buyDlg(b.i); press(0); propAct('use', b.i, 'let'); const debt = hq.mg && hq.mg.bal; for (let d = 0; d < 90; d++) { S.min = 1080; S.cash = Math.max(S.cash, 1e6); endDay(); modalQ = []; }
       const pays = !debt || hq.mg.bal < debt, c0 = S.cash, had = b.o === 'own' ? pValue(b) - (b.mg ? b.mg.bal : 0) : 0; if (had) sellNow(b, pValue(b)); const sells = !had || (S.cash > c0 && !b.o); return shut && mine && lease && had > 0 && pays && sells && [S.cash, valuation(), leadsPerDay(), conv()].every(Number.isFinite); });
     start('founder'); S.version = 1; S.idea.src.wtp = 'test'; modalQ = []; stageCheck(); const stages = S.stage === 1 && STAGES.every(q => q.g.length === q.go.length); modalQ = []; document.getElementById('modal').hidden = true;
-    return { props, stages, tasks, next, docTells, lotsOk, weather, options, places, chapter, ending, founderUntouched, map };
+    // Floors: people reach desks on other floors, closing or moving never leaves anything behind on a floor that is gone.
+    start('casual'); S.story.ch = 4; S.cash = 9e6; S.office = 4; S.style = { ...OFFICES[4].style }; rebuildSolid(); const r1 = rentNow(), cap1 = deskCap(); while (canFloor()) addFloor('make');
+    const top = flN() - 1, dk = autoPlace(S, { k: 'desk', id: S.fid++, fl: top }); S.furn.push(dk); for (let i = 0; i < 3; i++) S.staff.push(teamMember('dev', 3, false)); S.staff[1].desk = dk.id * 10; layoutChanged(); actors = S.staff.map(e => new Actor(e, true));
+    for (let i = 0; i < 3000; i++) actors.forEach(a => a.update(.05, .0005)); const up = actors[1]; let floors = top === 4 && up.fl === top && up.state === 'idle' && rentNow() > r1 && deskCap() > cap1;
+    S.staff.length = 1; layoutChanged(); actors.length = 1; dropFloor(); floors &&= flN() === top && S.furn.every(f => (f.fl || 0) < top); S.office = 1; S.floors = 2; S.furn.forEach(f => f.fl = 1); rebuildSolid(); moveOffice(); floors &&= flN() === 1 && S.furn.every(f => !f.fl); modalQ = [];
+    // Exploring: the same code gives the same city, everybody can be met, and it all stays shut during the first chapter.
+    const sig = () => JSON.stringify([town().p.map(p => [p.n, p.c]), spots().map(q => [q.k, q.t, q.v, q.x]), S.world.vb]), game = (w, k) => { newProject({ name: 'CI', founder: 'Bot', industry: 'saas', profile: 'player', world: w }, { ...PRESETS[k].cfg, mentor: false }, k); modalQ = []; };
+    game('', 'casual'); const s1 = sig(), code = worldCode(); let explores = !exOpen(); game(code, 'casual'); explores &&= sig() === s1; game('', 'casual'); explores &&= sig() !== s1;
+    for (const k of ['casual', 'student', 'founder']) { game('', k); if (S.story) S.story.ch = 4; S.stage = 4; const x = spots(); explores &&= x.length === 18 && x.filter(q => q.t === 'folk').length === 7;
+      x.forEach((q, i) => { S.busy = null; S.world.ex = 0; explore(i); while (modalQ.length) { const b = modalQ[0].buttons; b[i % b.length].f?.(); modalQ.shift(); } explores &&= !!q.o && exWhy() !== '' && (q.t !== 'folk' || !!q.c); });
+      explores &&= [S.cash, S.buzz, S.quality, S.devProg, leadsPerDay(), conv(), moraleTarget(S.staff[0]), wRate()].every(Number.isFinite); }
+    modalQ = []; document.getElementById('modal').hidden = true;
+    // Pricing: moving the slider never changes what current customers pay, and an absurd increase never pays off.
+    const pricing = ['casual', 'student', 'founder'].every(k => { game('', k); S.version = 1; S.quality = 50; S.sat = .7; const fp = fairPrice(); setPrice(fp * .7); S.customers = 100; const m0 = mrr(), can = REQ.mrr.ok(m0 * 1.5);
+      setPrice(fp * 6); const still = Math.abs(mrr() - m0) < .01 && !can && !REQ.mrr.ok(m0 * 1.5); S.customers++; const one = Math.abs(mrr() - m0 - fp * 6) < .01; setPrice(1); setPrice(fp * .7); const safe = mrr() > m0; S.customers = 100; S.pa = fp * .7; S.pc = 100;
+      const est = x => raiseStay(fp * x) * x / .7; const curve = est(1) > 1 && est(3) < 1 && est(8) < est(3) && est(50) < .2; raiseNow(fp * 8); const hurts = mrr() < m0;
+      S.customers = 100; S.pa = fp; S.pc = 100; S.price = fp * 1.1; raiseDlg(); modalQ[0].buttons[0].f(); modalQ = []; const notice = k === 'founder' ? !!S.pn && S.customers === 100 : !S.pn && S.pa > fp;
+      const old = JSON.parse(JSON.stringify(S)); delete old.pa; delete old.pc; old.price = fp * 9; old.customers = 100; S = migrate(old); const fixed = mrr() <= fairPrice() * 126; return still && one && safe && curve && hurts && notice && fixed; });
+    modalQ = []; document.getElementById('modal').hidden = true;
+    return { pricing, floors, explores, props, stages, tasks, next, docTells, lotsOk, weather, options, places, chapter, ending, founderUntouched, map };
   });
 
   await browser.close();
