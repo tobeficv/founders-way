@@ -296,7 +296,7 @@
   .mact{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.mact .btn{padding:6px 11px}
   .hl{animation:hl 1.1s ease-in-out infinite!important}
   @keyframes hl{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 0 7px rgba(230,180,34,.35)}50%{box-shadow:0 0 0 3px var(--gold),0 0 0 15px rgba(230,180,34,0)}}
-  body.tut-early #goals,body.tut-early #feed,body.real #goals{display:none}
+  body.tut-early #goals,body.tut-early #feed{display:none}
   body.nogame #mentor{display:none!important}
   .tcred{text-align:center;margin:10px 0 0;font:600 12px var(--fb)}.tcred a{color:inherit;opacity:.55}.tcred a:hover{opacity:.9}
   .credits p{margin:0 0 10px;font-size:13px;line-height:1.45}.credits details{font-size:12px;opacity:.85}.credits pre{white-space:pre-wrap;font-size:10.5px;max-height:170px;overflow:auto;background:rgba(0,0,0,.06);padding:8px;border-radius:8px}
@@ -458,6 +458,10 @@
   @keyframes evp{0%{opacity:.8;transform:scale(.94)}100%{opacity:0;transform:scale(1.12,1.3)}}
   .pin.pl>span{padding:4px 6px;border-radius:50%;--pc:#fff}.pin.pl b{display:none}.pin.pl:hover b,.pin.pl.on b,.pin.pl:focus-visible b{display:inline}.pin.pl:hover>span,.pin.pl.on>span,.pin.pl:focus-visible>span{border-radius:12px}
   .pin.pl.used{opacity:.55}
+  .pin.pr>span{padding:3px 5px;border-radius:9px;font-size:12px;--pc:#fff}.pin.pr>span>div{display:none}.pin.pr:hover>span>div,.pin.pr.on>span>div,.pin.pr:focus-visible>span>div{display:block}.pin.pr.un{opacity:.82}.pin.pr.me>span{background:#dcebff;border-color:var(--sky);--pc:var(--sky)}.pin.pr.rv>span{background:#e6d9f8;border-color:#6d3fb5;--pc:#6d3fb5}.pin.ds small{color:#c9d2e6}.sg em.lk{background:#5b6480}
+  .ptr{display:block;background:#e9f7ee;border-radius:9px;padding:5px 8px;margin:4px 0}.ptr.bad{background:#fdecea}.ptr b{display:block;font-size:12.5px}.ptr small{color:var(--muted);font-size:11.5px}.prr{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.pno{background:#fdecea;color:#9b2c1f;border-radius:9px;padding:7px 9px;font-weight:700}#bd .kv{padding:2px 0}#bd .cat{margin-top:8px}#bd .note{margin:3px 0}
+  @media (min-width:800px){#modal .box:has(.two2){width:min(820px,calc(100vw - 32px));max-width:none}.two2{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}}
+  .opn{margin:7px 0 0;padding-top:6px;border-top:1px dashed #e0c98a;font-size:12px;color:#6b4a00}
   .nx{background:linear-gradient(180deg,#e7f1ff,#d6e6ff);border:2px solid var(--sky);border-radius:14px;padding:9px 11px;margin-bottom:8px}.nx small{display:block;font-weight:800;color:#1f5fb4;font-size:11px}.nx>b{font-size:15px;line-height:1.2}.nx p{margin:3px 0 7px;font-size:12.5px;line-height:1.35}.nx .btn{width:100%}
   .post.idea{background:#fff7da;border-color:var(--gold)}.post>div{min-width:0;flex:1}.ida{display:flex;gap:6px;margin-top:6px}.ida .btn{padding:5px 9px;font-size:12px}
   .tkh{font-weight:800;font-size:12px;margin-bottom:4px}.tk{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:12px;margin-bottom:6px}.tk>div{flex:1;min-width:0}.tk p{margin:0}.tk .av{font-size:18px}.tk button{border:0;background:none;cursor:pointer;color:var(--muted);padding:6px}.tkb{height:6px;border-radius:4px;background:#d3dceb;margin-top:4px;overflow:hidden}.tkb i{display:block;height:100%;background:var(--good)}
@@ -579,7 +583,7 @@
 </nav>
 <div id="splash" hidden><div class="sky"></div><div class="slogo"><div class="l1"></div><div class="l2"></div><p class="stag">From a garage to a headquarters downtown.</p><p class="spress">Click anywhere to start</p></div></div>
 <div id="title" hidden><div id="tfade"></div><div id="tcap"></div><div class="tpanel"><p class="tlogo">Founder's<br><span>Way</span></p><p class="ttag">From a garage to a headquarters downtown.</p>
-  <div class="tbtns" id="tbtns"></div><p class="tver">Prototype v20 · progress is saved in this browser</p></div><div id="tset" hidden><div class="box" id="tsetb"></div></div></div>
+  <div class="tbtns" id="tbtns"></div><p class="tver">Prototype v21 · progress is saved in this browser</p></div><div id="tset" hidden><div class="box" id="tsetb"></div></div></div>
 <div id="printMemo"></div>
 <div id="guide" hidden><div class="box" role="dialog" aria-modal="true" aria-label="How to play" id="guideb"></div></div>
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="mt"></h2><div id="mb"></div><div class="mbtns" id="mbtns"></div></div></div>
@@ -902,12 +906,12 @@ function fairTxt() {
 }
 function conv() {
   const base = TR() ? .03 + TR().need * .14 + S.quality / 240 : 0.08 + S.quality / 140, pf = Math.pow(clamp(fairPrice() / S.price, 0, 1.6), 1.6);   // no floor: an absurd price sells nothing
-  return clamp(base * pf * CFG().conv * (S.salesBoost === S.day ? 1.1 : 1) * (1 + mkConv()), 0, .92);
+  return clamp(base * pf * CFG().conv * (1 + pb('show')) * (S.salesBoost === S.day ? 1.1 : 1) * (1 + mkConv()), 0, .92);
 }
 const marketSize = () => tv('market', I().market) * CFG().market * (0.4 + S.quality / 60);
 function leadsPerDay() {
   const sat = Math.max(.05, 1 - S.customers / marketSize());
-  return ((2 + S.buzz * .35 + S.customers * tv('viral', .2) * .05 * S.sat) * (S.idea ? S.idea.leadK * TR().reach * seasonF() * (S.idea.platHit > S.day ? .6 : 1) : I().leads) + outbound()) * CFG().lead * cityLead() * sat * (1 - rivalSteal());
+  return ((2 + S.buzz * .35 + S.customers * tv('viral', .2) * .05 * S.sat) * (S.idea ? S.idea.leadK * TR().reach * seasonF() * (S.idea.platHit > S.day ? .6 : 1) : I().leads) + outbound()) * CFG().lead * cityLead() * (1 + pb('shop')) * sat * (1 - rivalSteal());
 }
 // In B2B, salespeople also prospect (cold outreach, referrals, meetings booked): about one qualified lead a day each
 // for a ~$100/mo product, fewer for big-ticket deals, which take more work to find.
@@ -916,9 +920,9 @@ const mrr = () => S.customers * S.price;
 const netFactor = () => CFG().vat ? 1 / (1 + CTRY().vat) : 1;             // prices are tax-inclusive
 const payroll = () => S.staff.reduce((s, e) => s + e.salary, 0) * (CFG().payroll ? 1 + CTRY().pay : 1);
 const officeRent = o => o.rent * CTRY().rent * I().rent;
-const rentNow = () => officeRent(OFFICES[S.office]);
-const moveCost = o => o.cost + officeRent(o) * 2;   // fit-out + 2-month deposit
-const valuation = () => Math.max(0, mrr() * netFactor() * 12 * (1 - (CFG().cogs ? tv('cogs', I().cogs) : 0)) * (2.5 + S.quality / 10)) + Math.max(0, S.cash) - (S.loan ? S.loan.bal : 0);
+const rentNow = () => hqProp(S.office)?.o === 'own' ? 0 : officeRent(OFFICES[S.office]);
+const moveCost = o => o.cost + (hqProp(OFFICES.indexOf(o))?.o === 'own' ? 0 : officeRent(o) * 2);   // fit-out + 2-month deposit
+const valuation = () => Math.max(0, mrr() * netFactor() * 12 * (1 - (CFG().cogs ? tv('cogs', I().cogs) : 0)) * (2.5 + S.quality / 10)) + Math.max(0, S.cash) - (S.loan ? S.loan.bal : 0) + propEquity();
 const score = p => Math.round((p.best || 0) * (p.mult || 1) / 1000);
 const campaignCost = () => Math.round(600 * (1 + S.office * .8) / 10) * 10;
 const count = k => S.furn.filter(f => f.k === k).length;
@@ -938,11 +942,11 @@ function sumAura(list, role) {
   return { eff: Math.min(.4, eff), mor: Math.min(25, mor) };
 }
 const deskBonus = e => { const b = sumAura(BONUS[e.desk] || [], e.role), tb = tableBonus(e); b.eff += tb.eff; b.mor += tb.mor; if (PRIV[e.desk]) { b.eff += .06; b.mor += e.founder || e.skill >= 4 ? 15 : 8; b.priv = true; } return b; };
-const moraleTarget = e => clamp(55 + decorMorale() + (e ? deskBonus(e).mor : 0), 0, 95);
+const moraleTarget = e => clamp(55 + decorMorale() + pb('home') + (e ? deskBonus(e).mor : 0), 0, 95);
 const officeMood = () => S.staff.length ? S.staff.reduce((s, e) => s + moraleTarget(e), 0) / S.staff.length : moraleTarget();
 const avgMorale = () => S.staff.reduce((s, e) => s + e.morale, 0) / Math.max(1, S.staff.length);
 const profitDays = () => S.netHist.slice(-7).filter(n => n > 0).length;
-const effOf = e => e.skill * (0.6 + e.morale / 250) * (e.energy < 15 ? .5 : 1) * (1 + deskBonus(e).eff) * teamFactor() * (e.focus === S.day ? 1.05 : 1);
+const effOf = e => e.skill * (0.6 + e.morale / 250) * (e.energy < 15 ? .5 : 1) * (1 + deskBonus(e).eff) * teamFactor() * (1 + pb('train')) * (e.focus === S.day ? 1.05 : 1);
 const loanMax = () => Math.round(Math.max(5000, mrr() * netFactor() * 3) / 1000) * 1000;
 const nextOffice = () => OFFICES[S.office + 1];
 const canMove = () => { const N = nextOffice(); return !!N && N.req.every(([k, n]) => REQ[k].ok(n)); };
@@ -985,7 +989,7 @@ function closeBooks(quiet) {
   // money
   const gross = mrr() / 30;
   acc.rev = gross * netFactor(); acc.vat = gross - acc.rev;
-  acc.cogs = c.cogs ? acc.rev * tv('cogs', I().cogs) : 0;
+  acc.cogs = c.cogs ? acc.rev * tv('cogs', I().cogs) * (1 - pb('store')) : 0;
   acc.sal = payroll() / 30;
   acc.rent = rentNow() / 30;
   acc.loan = 0;
@@ -994,8 +998,8 @@ function closeBooks(quiet) {
     S.loan.bal += interest - pay; acc.loan = pay; acc.interest = interest;
     if (S.loan.bal < 1) { S.loan = null; if (!quiet) { log('🏦 Loan fully repaid.'); toast('🏦 Loan repaid', 'good'); } }
   }
-  acc.mkt = runCampaigns(quiet);
-  const pre = acc.rev - acc.cogs - acc.sal - acc.rent - acc.mkt - (acc.interest || 0);
+  acc.mkt = runCampaigns(quiet); const pr = propBooks(quiet); acc.pInc = pr.inc; acc.pCost = pr.cost + pr.pay;
+  const pre = acc.rev - acc.cogs - acc.sal - acc.rent - acc.mkt - (acc.interest || 0) + pr.inc - pr.cost - pr.int - pr.dep;
   acc.tax = 0;
   if (c.incTax) {
     S.taxAcc += pre;
@@ -1004,7 +1008,7 @@ function closeBooks(quiet) {
       S.taxAcc = 0;
     }
   }
-  const net = acc.rev - acc.cogs - acc.sal - acc.rent - acc.mkt - acc.loan - acc.tax;
+  const net = acc.rev - acc.cogs - acc.sal - acc.rent - acc.mkt - acc.loan - acc.tax + pr.inc - acc.pCost;
   S.cash += net; S.totalRev += acc.rev;
   S.last = { ...acc, net, won, churned, day: S.day };
   S.netHist.push(net); if (S.netHist.length > 30) S.netHist.shift();
@@ -1020,9 +1024,10 @@ function endDay() {
     if (e.morale < 15 && Math.random() < .5) { log(`😞 <b>${esc(e.name)}</b> quit: morale hit rock bottom.`); toast(`😞 ${esc(e.name)} quit`, 'bad'); fire(e, true); }
   }
   S.staff.forEach(e => e.energy = Math.min(100, e.energy + 70));
-  log(`📅 Day ${S.day}: ${money(acc.rev)} revenue · ${money(-(acc.cogs + acc.sal + acc.rent + acc.mkt + acc.loan + acc.tax))} costs · ${won ? `+${won} self-serve · ` : ''}${churned ? `−${churned} churned` : 'no churn'}.`);
+  log(`📅 Day ${S.day}: ${money(acc.rev + acc.pInc)} revenue · ${money(-(acc.cogs + acc.sal + acc.rent + acc.mkt + acc.loan + acc.tax + acc.pCost))} costs · ${won ? `+${won} self-serve · ` : ''}${churned ? `−${churned} churned` : 'no churn'}.`);
   checkChallenge(true);
   // bankruptcy
+  if (S.cash < 0) fireSale();
   if (S.cash < 0) {
     S.debtDays++;
     if (S.debtDays > c.grace) { S.over = true; save(); return gameOver(); }
@@ -1032,7 +1037,7 @@ function endDay() {
   sfx('day');
   // new day
   S.day++; S.min = 9 * 60; nightT = 1.6; ovText = null;
-  ideaNewDay(); checkTrial(); meetingsNewDay(); cityNewDay();
+  ideaNewDay(); checkTrial(); meetingsNewDay(); cityNewDay(); if (rentOpen()) town(); propNewDay();
   if (S.trial && !S.trial.done && S.price !== S.trial.lp) { act('price', S.price); S.trial.lp = S.price; }
   if (S.day % 2 === 0) refreshCandidates();
   investorCheck();
@@ -1553,7 +1558,7 @@ class Actor {
     if (e.founder && founderBusy()) return;   // out running a test
     if (taskWork(e, h)) return;
     switch (e.role) {
-      case 'dev': S.devProg += eff * h * board; checkRelease(this); break;
+      case 'dev': S.devProg += eff * h * board * (1 + pb('lab')); checkRelease(this); break;
       case 'design': S.polish = Math.min(verCost(), S.polish + eff * .9 * h * board); break;
       case 'mkt': S.buzz += eff * .45 * h; break;
       case 'support': S.supportPts += eff * 1.6 * h; break;
@@ -1664,6 +1669,315 @@ const I18N = {"it":{"New game":"Nuova partita","Continue":"Continua","Challenges
 // Strings added after the first dictionary, one block per release (easier to review and to merge).
 const I18N_V20 = {
  "es": {
+  "Stage {} of {}": "Etapa {} de {}",
+  "Build something": "Crear algo",
+  "Find customers": "Buscar clientes",
+  "Prove that it works": "Demostrar que funciona",
+  "Grow without breaking": "Crecer sin romperse",
+  "A solid company": "Una empresa sólida",
+  "Test your price with real people": "Prueba tu precio con gente real",
+  "Until somebody tells you what they would pay, your price is a guess. Interviews are cheap, a pre-sale is honest.": "Hasta que alguien te diga cuánto pagaría, tu precio es una suposición. Entrevistar es barato; una preventa es honesta.",
+  "Open Validate": "Abrir Validar",
+  "Measure how many customers leave": "Mide cuántos clientes se van",
+  "If they leave faster than they arrive, more advertising only burns money.": "Si se van más rápido de lo que llegan, más publicidad solo quema plata.",
+  "Profitable days in a row": "Días seguidos con ganancia",
+  "Customer satisfaction": "Satisfacción de clientes",
+  "Months of costs saved in cash": "Meses de gastos guardados en caja",
+  "Earn more than you spend": "Gana más de lo que gastas",
+  "Banks and investors look at this first. Raise income or cut a cost until every day closes with a profit.": "Es lo primero que miran bancos e inversionistas. Sube los ingresos o corta un gasto hasta que cada día cierre con ganancia.",
+  "Keep customers happy": "Mantén contentos a los clientes",
+  "Quality and support decide who stays.": "La calidad y el soporte deciden quién se queda.",
+  "Build a cash cushion": "Junta un colchón de caja",
+  "One bad month should not close the company. Save, borrow or raise until you can pay three months of costs.": "Un mal mes no debería cerrar la empresa. Ahorra, pide prestado o levanta capital hasta poder pagar tres meses de gastos.",
+  "A solid company survives half a year without selling anything.": "Una empresa sólida aguanta medio año sin vender nada.",
+  "Reach $20k MRR": "Llega a $20k de MRR",
+  "Team of 5": "Equipo de 5",
+  "Build the team": "Arma el equipo",
+  "Hire for whatever is slowing you down.": "Contrata para lo que te esté frenando.",
+  "Reach a $5M valuation": "Llega a una valoración de $5M",
+  "Make the company worth more": "Haz que la empresa valga más",
+  "Income that repeats, quality and buildings without debt all count.": "Suman los ingresos que se repiten, la calidad y los edificios sin deuda.",
+  "Opens in chapter {}": "Se abre en el capítulo {}",
+  "Opens in stage {}": "Se abre en la etapa {}",
+  "New": "Nuevo",
+  "Next": "Siguiente",
+  "Got it": "Entendido",
+  "Show me on the map": "Muéstrame en el mapa",
+  "The city": "La ciudad",
+  "Places of your own": "Lugares propios",
+  "Buying property": "Comprar propiedades",
+  "Monolith’s home": "La casa de Monolith",
+  "Main Street and The Campus are open. Things happen there every few days, there are places to visit, and customers start asking for things your team can do.": "Se abren Calle Principal y El Campus. Cada pocos días pasa algo ahí, hay lugares para visitar y los clientes empiezan a pedir cosas que tu equipo puede hacer.",
+  "You can now give tasks to your team: ideas arrive in the buzz feed.": "Ya puedes dar tareas a tu equipo: las ideas llegan al feed de buzz.",
+  "The Docks are open, and so are the doors. Go inside buildings, find out what is good and bad about each one, and rent one that helps you.": "Se abren Los Muelles, y también las puertas. Entra a los edificios, descubre lo bueno y lo malo de cada uno y arrienda el que te sirva.",
+  "Landlords take you seriously now: you have paying customers. You can visit places on the map and rent one.": "Los dueños ya te toman en serio: tienes clientes que pagan. Puedes visitar lugares en el mapa y arrendar uno.",
+  "Downtown is open, and the bank wants to meet you. Buy a building to use it, rent it out or sell it later. Even your own office.": "Se abre El Centro, y el banco quiere conocerte. Compra un edificio para usarlo, arrendarlo o venderlo después. Hasta tu propia oficina.",
+  "The bank lends to companies that make money, and yours does. You can now buy buildings, with or without a mortgage.": "El banco les presta a las empresas que ganan plata, y la tuya gana. Ya puedes comprar edificios, con o sin hipoteca.",
+  "Tech Park is open. It is her territory, and nothing in this city is off limits anymore.": "Se abre el Parque Tecnológico. Es su territorio, y ya nada en esta ciudad está prohibido.",
+  "You have a solid company. From here on, you choose where to grow.": "Tienes una empresa sólida. Desde aquí, tú eliges hacia dónde crecer.",
+  "Rent your first place in town": "Arrienda tu primer lugar en la ciudad",
+  "Own a building": "Ten un edificio propio",
+  "Rent a place in town": "Arrienda un lugar en la ciudad",
+  "Go inside a few buildings and choose one: shops bring leads, warehouses lower costs, workshops speed up building.": "Entra a algunos edificios y elige uno: las tiendas traen interesados, las bodegas bajan costos y los talleres aceleran el desarrollo.",
+  "Buy your first building": "Compra tu primer edificio",
+  "It can be your own office or any place in town. Your card on the map shows the price and what the bank thinks.": "Puede ser tu oficina o cualquier lugar de la ciudad. Su ficha en el mapa muestra el precio y lo que opina el banco.",
+  "House": "Casa",
+  "Shop": "Tienda",
+  "Warehouse": "Bodega",
+  "Downtown office": "Oficina céntrica",
+  "Lab": "Laboratorio",
+  "Studio": "Estudio",
+  "Meeting rooms": "Salas de reuniones",
+  "Workshop": "Taller",
+  "Storage": "Almacén",
+  "Training room": "Sala de formación",
+  "Team house": "Casa del equipo",
+  "leads": "interesados",
+  "conversion": "conversión",
+  "build speed": "velocidad de desarrollo",
+  "cost of each sale": "costo de cada venta",
+  "team speed": "velocidad del equipo",
+  "morale": "moral",
+  "Corner spot": "Esquina",
+  "Seen from two streets.": "Se ve desde dos calles.",
+  "Great view": "Gran vista",
+  "Visitors always stop at the window.": "Las visitas siempre se quedan en la ventana.",
+  "Very quiet": "Muy silencioso",
+  "You can hear yourself think.": "Se puede pensar tranquilo.",
+  "Next to the tram": "Al lado del tranvía",
+  "Easy to reach from everywhere.": "Fácil de llegar desde todas partes.",
+  "High ceilings": "Techos altos",
+  "Twice the shelves on the same floor.": "El doble de estantes en el mismo piso.",
+  "Solar panels": "Paneles solares",
+  "Costs less to run.": "Cuesta menos mantenerlo.",
+  "Damp walls": "Muros húmedos",
+  "It gets worse faster than other buildings.": "Se deteriora más rápido que otros edificios.",
+  "Old wiring": "Cables viejos",
+  "Things break here more often.": "Aquí las cosas se rompen más seguido.",
+  "Noisy neighbors": "Vecinos ruidosos",
+  "A drum school. Open every evening.": "Una escuela de batería. Abierta todas las tardes.",
+  "Said to be haunted": "Dicen que penan",
+  "Cheap for a reason. Shops love the story, tenants do not.": "Barato por algo. A las tiendas les encanta la historia; a los arrendatarios, no.",
+  "Mortgage paid off": "Hipoteca pagada",
+  "Mortgage paid off:": "Hipoteca pagada:",
+  "Sold": "Vendiste",
+  "Forced sale": "Venta forzada",
+  "You ran out of cash, so the bank sold": "Te quedaste sin caja, así que el banco vendió",
+  "in a hurry, 20% below its value.": "a la rápida, 20 % bajo su valor.",
+  "After paying the debt you got {}. Keep some cash aside: buildings are hard to sell fast.": "Después de pagar la deuda recibiste {}. Guarda algo de caja: los edificios no se venden rápido.",
+  "A new tram line is coming": "Llega una nueva línea de tranvía",
+  "Everybody suddenly wants to live here": "De pronto todos quieren vivir aquí",
+  "A famous school is moving in": "Se instala un colegio famoso",
+  "Road works for months": "Meses de obras en la calle",
+  "Too many empty buildings": "Demasiados edificios vacíos",
+  "A big employer is leaving": "Se va una empresa grande",
+  "Prices are going up": "Los precios están subiendo",
+  "Prices are going down": "Los precios están bajando",
+  "Your variable rate is now {}%": "Tu tasa variable ahora es {} %",
+  "New tenant: {}/mo": "Nuevo arrendatario: {}/mes",
+  "The tenant moved out": "El arrendatario se fue",
+  "The tenant stopped paying": "El arrendatario dejó de pagar",
+  "Going to court costs money and takes time. A payment plan is cheaper, but it may not work.": "Ir a juicio cuesta plata y toma tiempo. Un plan de pago es más barato, pero puede no resultar.",
+  "Go to court ({})": "Ir a juicio ({})",
+  "Agree on a payment plan": "Acordar un plan de pago",
+  "They are paying again, a little less": "Volvieron a pagar, un poco menos",
+  "They left without paying": "Se fueron sin pagar",
+  "Something broke": "Algo se rompió",
+  "The boiler died on the coldest morning.": "La caldera murió en la mañana más fría.",
+  "Water is coming through the ceiling.": "Está entrando agua por el techo.",
+  "Half of the lights went out.": "Se apagó la mitad de las luces.",
+  "Fix it properly ({})": "Arreglarlo bien ({})",
+  "Patch it ({})": "Parcharlo ({})",
+  "An offer": "Una oferta",
+  "Somebody offers": "Alguien ofrece",
+  "for": "por",
+  "Your estimate is {}.": "Tu estimación es {}.",
+  "Accept {}": "Aceptar {}",
+  "Wait for a better one": "Esperar una mejor",
+  "{}, today. It is more than it is worth and we both know it.": "{}, hoy. Es más de lo que vale y ambos lo sabemos.",
+  "Sell it to Monolith ({})": "Vendérselo a Monolith ({})",
+  "It is not for sale": "No está a la venta",
+  "Vera wants your building": "Vera quiere tu edificio",
+  "Monolith bought": "Monolith compró",
+  "Agent’s fee": "Comisión del corredor",
+  "Pay back the mortgage": "Pagar la hipoteca",
+  "Early payment fee (1%)": "Multa por prepago (1 %)",
+  "You keep": "Te queda",
+  "Profit that will be taxed": "Ganancia que pagará impuesto",
+  "Asking price": "Precio pedido",
+  "5% less": "5 % menos",
+  "10% less": "10 % menos",
+  "Bank loans are off in this game.": "En esta partida no hay préstamos del banco.",
+  "You need {} in cash and you have {}.": "Necesitas {} en caja y tienes {}.",
+  "The bank says no: your income does not cover the payment with enough room.": "El banco dice que no: tus ingresos no cubren la cuota con suficiente holgura.",
+  "It becomes yours and you stop paying rent.": "Pasa a ser tuyo y dejas de pagar arriendo.",
+  "It becomes yours. Use it, rent it out, improve it or sell it later.": "Pasa a ser tuyo. Úsalo, arriéndalo, mejóralo o véndelo después.",
+  "Rent you stop paying": "Arriendo que dejas de pagar",
+  "It could earn as a rental": "Podría rentar arrendado",
+  "Your offer": "Tu oferta",
+  "The lower you go, the easier it is that the seller says no.": "Mientras más bajo ofrezcas, más fácil es que te digan que no.",
+  "How you pay": "Cómo pagas",
+  "All cash": "Al contado",
+  "Mortgage, 25% down": "Hipoteca, 25 % de pie",
+  "50% down": "50 % de pie",
+  "35% down": "35 % de pie",
+  "25% down": "25 % de pie",
+  "Years": "Plazo",
+  "10 years": "10 años",
+  "20 years": "20 años",
+  "30 years": "30 años",
+  "Interest rate": "Tasa de interés",
+  "Fixed": "Fija",
+  "Variable": "Variable",
+  "A fixed rate never changes. You pay a little more for that calm.": "Una tasa fija nunca cambia. Pagas un poco más por esa tranquilidad.",
+  "A variable rate starts lower and moves every month with the market.": "Una tasa variable parte más baja y se mueve cada mes con el mercado.",
+  "With a mortgage the bank pays 75% now. You pay it back every month for 20 years, plus interest.": "Con una hipoteca, el banco pone el 75 % ahora. Tú lo devuelves cada mes durante 20 años, más intereses.",
+  "The numbers": "Los números",
+  "Bank’s appraisal": "Tasación del banco",
+  "The bank lends": "El banco presta",
+  "Buying costs (notary, registry, taxes)": "Gastos de compra (notaría, registro, impuestos)",
+  "Cash you need today": "Caja que necesitas hoy",
+  "Monthly payment": "Cuota mensual",
+  "Interest over the whole loan": "Intereses en todo el plazo",
+  "Property tax": "Contribuciones",
+  "Insurance and repairs": "Seguro y reparaciones",
+  "Repairs": "Reparaciones",
+  "Income ÷ payment": "Ingresos ÷ cuota",
+  "The bank wants your monthly profit plus rent to be at least {} times the payment. That margin protects you in a bad month.": "El banco pide que tu ganancia mensual más el arriendo sean al menos {} veces la cuota. Ese margen te protege en un mal mes.",
+  "The bank thinks it is worth less than the price, so it lends less and you put in the difference.": "El banco cree que vale menos que el precio, así que presta menos y tú pones la diferencia.",
+  "This would leave you with very little cash. Keep enough for a couple of bad months.": "Esto te dejaría con muy poca caja. Guarda para un par de meses malos.",
+  "Buy": "Comprar",
+  "Make the offer": "Hacer la oferta",
+  "Buy it": "Comprarlo",
+  "The seller said no": "El vendedor dijo que no",
+  "They will not listen to lower offers for some days. The asking price is still open.": "Por unos días no escuchará ofertas más bajas. El precio pedido sigue en pie.",
+  "It is yours": "Es tuyo",
+  "Bought": "Compraste",
+  "Rented": "Arrendaste",
+  "You can use it right away.": "Lo puedes usar de inmediato.",
+  "Deposit (you get it back)": "Garantía (te la devuelven)",
+  "The contract lasts 12 months. Leaving earlier costs two months of rent.": "El contrato dura 12 meses. Salirse antes cuesta dos meses de arriendo.",
+  "Rent it": "Arrendarlo",
+  "There is a tenant inside": "Hay alguien arrendando",
+  "Ending the contract early costs one month of rent.": "Terminar el contrato antes cuesta un mes de arriendo.",
+  "They will leave today.": "Se irá hoy.",
+  "End the contract ({})": "Terminar el contrato ({})",
+  "End the contract": "Terminar el contrato",
+  "Leave it as it is": "Dejarlo como está",
+  "Renovate": "Remodelar",
+  "Better state means more rent, more value and more of what it does for you.": "En mejor estado renta más, vale más y te ayuda más.",
+  "Cost": "Costo",
+  "State": "Estado",
+  "Renovate ({})": "Remodelar ({})",
+  "Put it up for sale?": "¿Ponerlo en venta?",
+  "Offers arrive in the next weeks. Selling a building takes time.": "Las ofertas llegan en las próximas semanas. Vender un edificio toma tiempo.",
+  "Your estimate": "Tu estimación",
+  "Put it up for sale": "Ponerlo en venta",
+  "Sell it?": "¿Venderlo?",
+  "Sell": "Vender",
+  "Leave this place?": "¿Dejar este lugar?",
+  "Deposit you get back": "Garantía que te devuelven",
+  "Leaving early": "Salida anticipada",
+  "Leave": "Irse",
+  "Stay": "Quedarse",
+  "Mortgage": "Hipoteca",
+  "Mortgages": "Hipotecas",
+  "You still owe": "Aún debes",
+  "Time left": "Tiempo restante",
+  "{} years": "{} años",
+  "The market rate today is {}%. Refinancing costs 2% of the debt.": "La tasa de mercado hoy es {} %. Refinanciar cuesta el 2 % de la deuda.",
+  "Pay it all ({})": "Pagarla toda ({})",
+  "Pay {} extra": "Abonar {} extra",
+  "Refinance at {}% ({}/mo)": "Refinanciar al {} % ({}/mes)",
+  "Take out {} against the building": "Sacar {} con garantía del edificio",
+  "Took {} out of": "Sacaste {} de",
+  "You found something": "Encontraste algo",
+  "Behind a false wall there was a box of old coins. A collector paid you $400 for them.": "Detrás de un muro falso había una caja de monedas antiguas. Un coleccionista te pagó $400.",
+  "The neighbor asked what you do and signed up on the spot. Leads +3.": "El vecino preguntó qué haces y se anotó ahí mismo. Interesados +3.",
+  "You met an old carpenter who told the whole street about you. Support here +5.": "Conociste a un viejo carpintero que le habló de ti a toda la calle. Apoyo aquí +5.",
+  "There was a cat inside. The team voted. Morale +5.": "Había un gato adentro. El equipo votó. Moral +5.",
+  "An old poster gave you an idea for a campaign. Buzz +6.": "Un afiche antiguo te dio una idea para una campaña. Buzz +6.",
+  "A retired engineer left notes on the wall that solve half of your problem. Build progress +8%.": "Alguien de ingeniería ya jubilado dejó notas en el muro que resuelven la mitad de tu problema. Avance +8 %.",
+  "Very good": "Muy bueno",
+  "Good": "Bueno",
+  "Worn": "Gastado",
+  "In ruins": "En ruinas",
+  "Office": "Oficina",
+  "Monolith owns this one. The windows are purple now.": "Este es de Monolith. Ahora tiene las ventanas moradas.",
+  "You have not been inside. The ad only shows the nice photos.": "Aún no entras. El aviso solo muestra las fotos bonitas.",
+  "Send an inspector ({})": "Enviar a alguien a inspeccionar ({})",
+  "Go inside and look": "Entrar a mirar",
+  "We think it is worth": "Creemos que vale",
+  "Buy…": "Comprar…",
+  "Buy ({})": "Comprar ({})",
+  "Rent ({}/mo)": "Arrendar ({}/mes)",
+  "Taxes and repairs": "Impuestos y reparaciones",
+  "Tenant pays": "Paga el arrendatario",
+  "Rented out.": "Arrendado.",
+  "Looking for a tenant.": "Buscando arrendatario.",
+  "Empty. Choose what to do with it.": "Vacío. Elige qué hacer con él.",
+  "Rent it out": "Arrendarlo a otros",
+  "Leave this place": "Dejar este lugar",
+  "Take it off the market": "Quitarlo de la venta",
+  "Properties": "Propiedades",
+  "What you own, minus debt": "Lo que tienes, menos la deuda",
+  "Your office": "Tu oficina",
+  "Empty": "Vacío",
+  "Rent from tenants": "Arriendos que recibes",
+  "Rented places": "Lugares arrendados",
+  "Property taxes and repairs": "Contribuciones y reparaciones",
+  "This building is yours.": "Este edificio es tuyo.",
+  "Buy this building": "Comprar este edificio",
+  "Average price today": "Precio promedio hoy",
+  "Buildings nobody has seen": "Edificios sin visitar",
+  "Number 9": "El número 9",
+  "The Blue Door": "La puerta azul",
+  "Orchard House": "Casa del huerto",
+  "The Old Bakery": "La vieja panadería",
+  "Chimney Corner": "La chimenea",
+  "Swallow Cottage": "Casa golondrina",
+  "The Long Porch": "El corredor largo",
+  "Clover House": "Casa trébol",
+  "The Corner Shop": "La esquina",
+  "Old Cinema": "El cine antiguo",
+  "Clockmaker’s": "La relojería",
+  "The Glass Front": "La vitrina",
+  "Record Store": "La disquería",
+  "Tailor’s House": "La sastrería",
+  "The Arcade": "La galería",
+  "Flower Stall": "La florería",
+  "Pier 4": "Muelle 4",
+  "The Rope Works": "La cordelería",
+  "Cold Store": "El frigorífico",
+  "Customs House": "La aduana",
+  "The Boat Shed": "El astillero",
+  "Salt Warehouse": "Bodega de sal",
+  "Crane Hall": "Galpón de la grúa",
+  "The Cannery": "La conservera",
+  "Exchange Court": "Patio de la Bolsa",
+  "The Clock Tower": "Torre del reloj",
+  "Suite 1200": "Oficina 1200",
+  "Marble Hall": "Salón de mármol",
+  "The Mezzanine": "El entrepiso",
+  "Old Post Office": "El correo antiguo",
+  "Notary House": "Casa del notario",
+  "Skyline 21": "Mirador 21",
+  "Block C": "Bloque C",
+  "The Greenhouse": "El invernadero",
+  "Server Hall": "Sala de servidores",
+  "Prototype House": "Casa de prototipos",
+  "The Hangar": "El hangar",
+  "Fiber One": "Fibra Uno",
+  "Test Kitchen": "Cocina de pruebas",
+  "The Cube": "El cubo",
+  "The Attic": "El altillo",
+  "Lecture Room 5": "Sala 5",
+  "The Print Room": "La imprenta",
+  "Rowing Club": "Club de remo",
+  "Old Library": "La biblioteca antigua",
+  "The Dormitory": "La residencia",
+  "Chess Café": "Café del ajedrez",
+  "The Observatory": "El observatorio",
   "Customers judge your price against what this kind of business usually charges.": "Los clientes comparan tu precio con lo que suele cobrar este tipo de negocio.",
   "Pay for the repairs of the playground ({})": "Pagar el arreglo de la plaza de juegos ({})",
   "Pay for a mention ({})": "Pagar una mención ({})",
@@ -1777,7 +2091,7 @@ const I18N_V20 = {
   "Later": "Después",
   "news from town": "noticias de la ciudad",
   "Whole city": "Toda la ciudad",
-  "Prototype v20 · progress is saved in this browser": "Prototipo v20 · el progreso se guarda en este navegador",
+  "Prototype v21 · progress is saved in this browser": "Prototipo v21 · el progreso se guarda en este navegador",
   "Compare a change": "Comparar un cambio",
   "Compare with baseline": "Comparar con la base",
   "Change one thing. I'll run it through the same 100 futures, so the difference comes from your change and not from luck.": "Cambia una cosa. La pasaré por los mismos 100 futuros, así la diferencia viene de tu cambio y no de la suerte.",
@@ -2327,10 +2641,10 @@ function rFinance() {
   const c = CFG();
   return `<div class="grid2"><div>Valuation<b data-v="val"></b></div><div>Your stake (<span data-v="eq"></span>)<b data-v="mine"></b></div></div>`
     + sec('fin:mrr', `MRR · last ${S.hist.length} days`, sparkline(S.hist))
-    + sec('fin:day', 'Yesterday', S.last ? `${kv('Revenue' + (c.vat ? ' (net of sales tax)' : ''), 'lrev')}${c.cogs ? kv('Cost of goods', 'lcogs') : ''}${kv('Payroll' + (c.payroll ? ' + employer taxes' : ''), 'lsal')}${kv('Rent', 'lrent')}${S.last.mkt ? kv('Marketing campaigns', 'lmkt') : ''}${S.last.loan ? kv('Loan payment', 'lloan') : ''}${S.last.tax ? kv('Income tax', 'ltax') : ''}${kv('Net', 'lnet')}${kv('Profitable days (last 7)', 'pdays')}` : '<p class="note">The first close is at 6:00 PM.</p>')
+    + sec('fin:day', 'Yesterday', S.last ? `${kv('Revenue' + (c.vat ? ' (net of sales tax)' : ''), 'lrev')}${c.cogs ? kv('Cost of goods', 'lcogs') : ''}${kv('Payroll' + (c.payroll ? ' + employer taxes' : ''), 'lsal')}${kv('Rent', 'lrent')}${S.last.mkt ? kv('Marketing campaigns', 'lmkt') : ''}${S.last.loan ? kv('Loan payment', 'lloan') : ''}${S.last.pInc ? kvs('Rent from tenants', money(S.last.pInc)) : ''}${S.last.pCost ? kvs('Properties', money(-S.last.pCost)) : ''}${S.last.tax ? kv('Income tax', 'ltax') : ''}${kv('Net', 'lnet')}${kv('Profitable days (last 7)', 'pdays')}` : '<p class="note">The first close is at 6:00 PM.</p>')
     + (c.loans && hasFeat('loans') ? sec('fin:bank', 'Bank', S.loan ? `${kv('Loan balance', 'loanbal')}${kvs('Daily payment', money(S.loan.daily))}${kvs('Interest rate', pct(S.loan.rate) + ' APR')}`
       : `<button class="btn sec wide" data-act="loan">🏦 Borrow <span data-v="loanmax"></span> · ${pct(CTRY().loan)} APR · 12 months</button>`) : '')
-    + `<p class="note">Goal: ${money(GOAL)} valuation. ${PRESET_LABEL[S.preset]} · ${CTRY().n} · score ×${S.mult}.</p>`;
+    + propList() + `<p class="note">Goal: ${money(GOAL)} valuation. ${PRESET_LABEL[S.preset]} · ${CTRY().n} · score ×${S.mult}.</p>`;
 }
 // What each person is assigned to (their job), next to what they happen to be doing right now.
 function jobOf(e) {
@@ -2371,7 +2685,7 @@ function rHire() {
 function rOffice() {
   const O = OFFICES[S.office], N = nextOffice();
   let h = `<button class="btn ${build.on ? '' : 'go'} wide" style="margin-top:0" data-act="buildmode">${build.on ? '✔ Done arranging' : '🔨 Arrange furniture (build mode)'}</button>`;
-  h += sec('build:space', `${O.ic} ${O.n}`, `${kvs('Size', `${O.w} × ${O.d} tiles`)}${kvs('Rent', money(rentNow()) + '/mo')}${kv('Desks (people / desks / max)', 'deskfull')}${kv('Morale from furniture', 'decor')}<p class="note">Break furniture helps everyone. Work and decor items only boost the desks near them, so place them close to people.</p>`);
+  h += sec('build:space', `${O.ic} ${O.n}`, `${kvs('Size', `${O.w} × ${O.d} tiles`)}${kvs('Rent', money(rentNow()) + '/mo')}${kv('Desks (people / desks / max)', 'deskfull')}${kv('Morale from furniture', 'decor')}<p class="note">Break furniture helps everyone. Work and decor items only boost the desks near them, so place them close to people.</p>${S.trial ? '' : hqProp(S.office)?.o === 'own' ? '<p class="note">🔑 <b>This building is yours.</b></p>' : buyOpen() ? '<button class="btn sec wide" data-act="buyhq">🏦 Buy this building</button>' : `<p class="note">🔒 <span>Buying property</span>: <span>${openWord(3)}</span></p>`}`);
   if (N) {
     h += sec('build:next', `Next: ${N.ic} ${N.n}`, `<p class="note" style="margin-top:0">${N.w} × ${N.d} tiles · up to ${N.desks} desks · rent ${money(officeRent(N))}/mo</p>
       <div class="reqs">${N.req.map(([k, n]) => `<div class="req" data-req="${k}" data-n="${n}">${REQ[k].l(n)}<b data-v="rq_${k}"></b></div>`).join('')}
@@ -2469,7 +2783,7 @@ function flows() {
   const rev = mrr() / 30 * netFactor();
   inc.push({ l: 'Sales (MRR ÷ 30)', v: rev });
   if (c.vat && rev > 0) inc.push({ l: 'Sales tax collected for the government', v: 0, note: money(mrr() / 30 - rev) });
-  const cogs = c.cogs ? rev * tv('cogs', I().cogs) : 0;
+  const cogs = c.cogs ? rev * tv('cogs', I().cogs) * (1 - pb('store')) : 0;
   if (cogs > 0) out.push({ id: 'cogs', l: 'Cost of goods', v: cogs });
   const pf = c.payroll ? 1 + CTRY().pay : 1, roles = {};
   S.staff.forEach(e => { const k = e.founder ? '_f' : e.role; (roles[k] ||= { n: 0, v: 0 }); roles[k].n++; roles[k].v += e.salary * pf / 30; });
@@ -2478,7 +2792,8 @@ function flows() {
   const mkd = mkActive().filter(c => MKCH[c.ch].daily).reduce((t, c) => t + mkDay(c).spend, 0);
   if (mkd > 0) out.push({ id: 'mkt', l: 'Marketing campaigns', v: mkd });
   if (S.loan) out.push({ id: 'loan', l: 'Loan payment', v: Math.min(S.loan.daily, S.loan.bal) });
-  if (c.incTax) { const pre = rev - cogs - payroll() / 30 - rentNow() / 30; if (pre > 0) out.push({ id: 'tax', l: 'Income tax (estimate)', v: pre * CTRY().inc }); }
+  const pf2 = propFlow(); if (pf2.inc) inc.push({ l: 'Rent from tenants', v: pf2.inc }); if (pf2.rent) out.push({ id: 'prent', l: 'Rented places', v: pf2.rent }); if (pf2.care) out.push({ id: 'pcare', l: 'Property taxes and repairs', v: pf2.care }); if (pf2.pay) out.push({ id: 'pmort', l: 'Mortgages', v: pf2.pay });
+  if (c.incTax) { const pre = rev - cogs - payroll() / 30 - rentNow() / 30 + pf2.inc - pf2.rent - pf2.care; if (pre > 0) out.push({ id: 'tax', l: 'Income tax (estimate)', v: pre * CTRY().inc }); }
   const tin = inc.reduce((s, x) => s + x.v, 0), tout = out.reduce((s, x) => s + x.v, 0);
   return { inc, out, tin, tout, net: tin - tout, big: out.slice().sort((a, b) => b.v - a.v)[0] };
 }
@@ -2613,6 +2928,7 @@ winLayer.addEventListener('click', e => {
         [{ t: `Move (${money(moveCost(N))})`, cost: moveCost(N), f: moveOffice }, { t: `Stay in the ${O.n}`, sec: true }]);
       return;
     }
+    case 'buyhq': town(); buyDlg(hqProp(S.office).i); return;
     case 'buildmode': build.on ? exitBuild() : enterBuild(); return;
     case 'buy': buyItem(el.dataset.k); return;
     case 'floor': case 'wall': case 'deskfin': case 'sign': S.cash -= STYLE_COST; S.style[el.dataset.act === 'deskfin' ? 'desk' : el.dataset.act] = el.dataset.k; worldDirty = true; dirty = true; break;
@@ -5321,11 +5637,11 @@ function projectDay(eff, campEvery) {
   const n = Math.min(S.pipeline, eff.sales * .7 * H / (1 + tv('cycle', 0) / 14));
   S.pipeline -= n; S.customers += rint(n * conv());
   if (campEvery && S.day % campEvery === 0) { S.cash -= campaignCost(); S.buzz += 10 * (S.office + 1) * camEff(); S.pipeline += camLeads(); }
-  closeBooks(true); S.day++;
+  closeBooks(true); if (S.cash < 0) fireSale(true); S.day++;
 }
 function teamEffs(st) {
   const out = { dev: 0, design: 0, sales: 0, mkt: 0, support: 0 };
-  st.staff.forEach(e => out[e.role] += e.skill * (.6 + e.morale / 250) * (1 + deskBonus(e).eff));
+  st.staff.forEach(e => out[e.role] += e.skill * (.6 + e.morale / 250) * (1 + deskBonus(e).eff) * (withState(st, () => (1 + pb('train')) * (e.role === 'dev' ? 1 + pb('lab') : 1))));
   return out;
 }
 // `paired`: each day of each world gets its own fixed luck, so two plans run on the same seed face the same futures.
@@ -6281,11 +6597,13 @@ const ICONS = {
   ff: ['', '', 'kk...kk.....', 'kbk..kbk....', 'kbbk.kbbk...', 'kbbbkkbbbk..', 'kbbk.kbbk...', 'kbk..kbk....', 'kk...kk.....'],
   play: ['', '', '.kk.........', '.kbk........', '.kbbk.......', '.kbbbk......', '.kbbk.......', '.kbk........', '.kk.........'],
   pause: ['', '', '.kkk..kkk...', '.kbk..kbk...', '.kbk..kbk...', '.kbk..kbk...', '.kbk..kbk...', '.kbk..kbk...', '.kkk..kkk...'],
+  key: ['', '..kkkk......', '.kyyyyk.....', '.kykkyk.....', '.kykkykkkkk.', '.kyyyyyyyyyk', '..kkkkkykyk.', '......kykyk.', '.......k.k..'],
+  ghost: ['...kkkkkk...', '..kwwwwwwk..', '.kwwwwwwwwk.', '.kwkkwwkkwk.', '.kwkkwwkkwk.', '.kwwwwwwwwk.', '.kwwwkkwwwk.', '.kwwwwwwwwk.', '.kwwkwwkwwk.', '..kk.kk.kk..'],
   hook: ['......k.....', '......k.....', '......k.....', '......k.....', '......k.....', '......k.....', '..k...k.....', '..kk..k.....', '...kkk......', '............'],
 };
 const EMO_RE = /[\u{1F1E6}-\u{1F1FF}]{2}|(?:[\u{1F000}-\u{1FAFF}☀-➿⬀-⯿⏩-⏿⌚⌛⌨](?:️)?(?:‍[\u{1F000}-\u{1FAFF}☀-➿](?:️)?)*)/gu;
 const EMO_KEEP = new Set(['★', '✔', '✖', '✕', '✓', '☰', '▾', '▸', '▶', '✦']);
-Object.assign(EMOJI, { '🗺️': 'map', '🍔': 'food', '🐶': 'dog', '⚡': 'bolt', '🤖': 'robot', '🚌': 'bus', '🏬': 'store', '🌳': 'tree', '🤳': 'camera', '☀️': 'sun', '🌤️': 'suncloud', '☁️': 'cloudy', '🌧️': 'rainy', '❄️': 'snowy' });
+Object.assign(EMOJI, { '🗺️': 'map', '🍔': 'food', '🐶': 'dog', '⚡': 'bolt', '🤖': 'robot', '🚌': 'bus', '🏬': 'store', '🌳': 'tree', '🤳': 'camera', '☀️': 'sun', '🌤️': 'suncloud', '☁️': 'cloudy', '🌧️': 'rainy', '❄️': 'snowy', '🔑': 'key', '👻': 'ghost', '🏪': 'store', '🚋': 'bus', '🌅': 'suncloud', '🏘️': 'pa:buildings:blue', '📐': 'pa:buildings:blue', '🎒': 'pa:book:violet', '🧭': 'map', '🤫': 'pa:check:green' });
 const PXURL = {};
 function pxIcon(name) {   // "pa:icon:colour" = Pixelarticons glyph in a game colour; anything else = our own colour pixel art
   if (PXURL[name]) return PXURL[name];
@@ -6360,7 +6678,7 @@ const yearAt = t => { const m = S.idea ? S.idea.m0 : 3; return (((t - 1) / 360 +
 const tempAt = t => 11 - 13 * Math.cos((yearAt(t) - .05) * Math.PI * 2) + (vnoise(t * .5 + 400) - .5) * 8;
 function wxAt(t) {   // cloud and rain follow slow noise: fronts take the better part of a day to arrive and to leave
   const sd = S.idea ? S.idea.seed % 997 : 7, n = vnoise(t * .42 + sd) * .72 + vnoise(t * .9 + sd * 2) * .28, wet = .5 + .5 * Math.cos((yearAt(t) - .05) * Math.PI * 2);
-  return { cloud: sstep(.3, .72, n + wet * .06), fall: sstep(.6, .86, n + wet * .07), temp: tempAt(t) };
+  return { cloud: sstep(.3, .72, n + wet * .06), fall: sstep(.6, .89, n + wet * .07), temp: tempAt(t) };
 }
 const WX = { cloud: .2, rain: 0, snow: 0, wet: 0, pack: 0, aut: 0, leaf: 1, spr: 0, temp: 15, wind: .3, t: 0, ready: false };
 function wxTick(dt) {
@@ -6579,7 +6897,7 @@ const waterMat = road => new THREE.ShaderMaterial({ transparent: !!road, depthWr
     void main(){vec3 V=normalize(cameraPosition-w);${road ? `float pd=smoothstep(.5,.72,vn(w.xz*.42)*.7+vn(w.xz*1.3)*.3+uWet*.12)*uWet;if(pd<.01)discard;vec2 rip=(vec2(vn(w.xz*6.+uT*3.),vn(w.xz*6.-uT*3.+9.))-.5)*.06*uRain;vec3 n=normalize(vec3(rip.x,1.,rip.y));`
       : `vec2 a=w.xz*.22+vec2(uT*.16,uT*.1),b=w.xz*.55-vec2(uT*.13,-uT*.2);float amp=.16+uWind*.2;vec3 n=normalize(vec3((vn(a+.3)-vn(a-.3)+(vn(b+.3)-vn(b-.3))*.6)*amp,1.,(vn(a+vec2(-.3,.3))-vn(a+vec2(.3,-.3))+(vn(b+vec2(-.3,.3))-vn(b+vec2(.3,-.3)))*.6)*amp));`}
       float F=.03+.97*pow(1.-max(dot(V,n),0.),5.);vec4 q=m*vec4(w.x,0.,w.z,1.);vec2 u=q.xy/q.w+n.xz*${road ? '.35' : '.22'};vec3 R=on>.5?texture2D(r,clamp(u,.002,.998)).rgb:sky;
-      ${road ? 'gl_FragColor=vec4(R*1.1+sky*.05,pd*(.3+F*.6));' : `vec2 su=(w.xz+vec2(90.,70.))/vec2(180.,140.);float D=(su.x<0.||su.y<0.||su.x>1.||su.y>1.)?40.:texture2D(sd,su).r;float sh=smoothstep(12.,0.,D);vec3 c=mix(deep,deep*1.5+vec3(.02,.13,.13),sh);float fo=smoothstep(.62,.7,sin(D*2.2-uT*.9+vn(w.xz*.5)*4.)*.5+.5)*smoothstep(3.4,.2,D)*smoothstep(-.6,0.,D);
+      ${road ? 'gl_FragColor=vec4(R*1.1+sky*.05,pd*(.3+F*.6));' : `vec2 su=(w.xz+vec2(110.,85.))/vec2(220.,170.);float D=(su.x<0.||su.y<0.||su.x>1.||su.y>1.)?40.:texture2D(sd,su).r;float sh=smoothstep(12.,0.,D);vec3 c=mix(deep,deep*1.5+vec3(.02,.13,.13),sh);float fo=smoothstep(.62,.7,sin(D*2.2-uT*.9+vn(w.xz*.5)*4.)*.5+.5)*smoothstep(3.4,.2,D)*smoothstep(-.6,0.,D);
       c=mix(c,R,clamp(F*1.5+.16,0.,.85));c+=sc*pow(max(dot(n,normalize(V+sun)),0.),240.)*1.6*(1.-uCloud);c=mix(c,vec3(.75,.84,.86)*(1.-uNight*.7),fo*.6);gl_FragColor=vec4(c,1.);`}\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}` });
 function skyEnv() {   // a small procedural sky, blurred into an environment map: this is what glass and metal reflect
   const sc = new THREE.Scene(), m = new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 d;void main(){vec3 n=normalize(d);vec3 c=mix(vec3(.75,.85,.95),vec3(.18,.42,.8),smoothstep(0.,.7,n.y));c=mix(vec3(.32,.3,.27),c,smoothstep(-.08,.06,n.y));c+=vec3(5.,4.2,3.)*smoothstep(.985,.998,dot(n,normalize(vec3(-.4,.7,.5))));gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}' });
@@ -6672,9 +6990,9 @@ const CITY_EV = {
     { t: 'Everyone works from home', f() { S.devProg = Math.max(0, S.devProg - verCost() * .06); return 'Three cats and a doorbell joined the meeting. A slightly slower day.'; } }], miss() { S.staff.forEach(e => e.morale = Math.max(5, e.morale - 6)); return 'Your team walked for an hour in the bus strike. Morale −6.'; } },
 };
 function spawnCityEv() {
-  const c = S.city, list = Object.keys(CITY_EV).filter(k => !(c.last[k] > S.day - 14) && !c.ev.some(e => e.k === k) && (!CITY_EV[k].rival || S.story.ch >= 1) && !(CITY_EV[k].cond && !CITY_EV[k].cond()));
+  const c = S.city, list = Object.keys(CITY_EV).filter(k => !(c.last[k] > S.day - 14) && !c.ev.some(e => e.k === k) && (!CITY_EV[k].rival || S.story.ch >= 1) && !(CITY_EV[k].cond && !CITY_EV[k].cond()) && distOpen(CITY_EV[k].dist || CITY_EV[k].at || 'maple'));
   if (!list.length) return;
-  const k = pick(list), E = CITY_EV[k], dist = E.dist || E.at || pick(DKEYS.filter(x => x !== 'tech'));
+  const k = pick(list), E = CITY_EV[k], dist = E.dist || E.at || pick(DKEYS.filter(x => x !== 'tech' && distOpen(x)));
   tipT = Math.min(tipT, 1); c.last[k] = S.day; c.ev.push({ k, dist, until: S.day + E.days, x: rand(-4, 4), z: rand(-2, 3) });
   toast(`${E.ic} ${E.t} · 🗺️ City`, E.rival ? 'bad' : ''); log(`🗺️ ${E.t} (${DIST[dist].n}).`); cityDirty = true;
 }
@@ -6696,7 +7014,7 @@ function cityNewDay() {
   if (S.day % 6 === 0) c.focus = pick(DKEYS);
   if (S.story.ch >= 1) { DKEYS.forEach(k => sway(k, 0, rand(0, .5 + S.story.ch * .2))); sway(c.focus, 0, .8 + S.story.ch * .5); }   // Monolith always has a district in its sights
   DKEYS.forEach(k => { const w = c.d[k].you >= 50; if (w && !c.d[k].won) celebrate(`🏆 ${DIST[k].n} is yours`, '+4% leads'); if (!w && c.d[k].won) toast(`⚔️ You lost ${DIST[k].n}`, 'bad'); c.d[k].won = w; });
-  if (S.day >= c.next && !tutOn()) { if (c.ev.length < 3) spawnCityEv(); c.next = S.day + (CFG().events === 'high' ? 1 : 2) + (gamble(.4) ? 1 : 0); }
+  if (S.day >= c.next && !tutOn() && chap() >= 1) { if (c.ev.length < 3) spawnCityEv(); c.next = S.day + (CFG().events === 'high' ? 1 : 2) + (gamble(.4) ? 1 : 0); }
   cityDirty = true; storyCheck();
 }
 
@@ -6718,11 +7036,11 @@ const STORY = [
   { t: 'The copy', say: [
       ['vera', 'Have you seen our launch? Same product, more purple. My lawyers say “inspired by”.'],
       ['doc', 'She has money. You have people who like you. Win a district and she will have to explain it to her board.']],
-    g: [['Win a district (50% support)', () => cityWon(), 1], ['Reach $8k MRR', () => Math.round(mrr()), 8000, '$'], ['Move to the startup loft', () => S.office, 2]], r: { cash: 15000, buzz: 20 } },
+    g: [['Win a district (50% support)', () => cityWon(), 1], ['Reach $8k MRR', () => Math.round(mrr()), 8000, '$'], ['Move to the startup loft', () => S.office, 2], ['Rent your first place in town', () => sites().filter(p => !isHome(p)).length, 1]], r: { cash: 15000, buzz: 20 } },
   { t: 'The city chooses', say: [
       ['doc', 'People wear your T-shirt now. I saw one on a dog. Vera has noticed too: she cut her prices this morning.'],
       ['vera', 'Enjoy the loft. I own the building next to it.']],
-    g: [['Win 3 districts', () => cityWon(), 3], ['Product quality 75', () => Math.round(S.quality), 75], ['Move to the office floor', () => S.office, 3]], r: { cash: 60000, buzz: 25 } },
+    g: [['Win 3 districts', () => cityWon(), 3], ['Product quality 75', () => Math.round(S.quality), 75], ['Move to the office floor', () => S.office, 3], ['Own a building', () => myProps().length, 1]], r: { cash: 60000, buzz: 25 } },
   { t: 'The offer', say: [
       ['vera', 'Let’s stop pretending. You are taking my city. Name a number, and I will think about it.'],
       ['doc', 'She made me that same offer once. I said yes. Make the company worth something first, then decide with a clear head.']],
@@ -6744,7 +7062,7 @@ function storyCheck() {
   if (C.r.cash) S.cash += C.r.cash; S.buzz += C.r.buzz;
   celebrate(`📖 Chapter ${S.story.ch + 1} complete!`, C.r.cash ? `+${money(C.r.cash)} · +${C.r.buzz} buzz` : `+${C.r.buzz} buzz`); log(`📖 Chapter ${S.story.ch + 1} complete: ${C.t}.`);
   track('story-' + (S.story.ch + 1), 'Story: chapter complete');
-  if (++S.story.ch < STORY.length) STORY[S.story.ch].say.forEach(([w, t]) => sceneModal(w, t)); else storyFinale();
+  if (++S.story.ch < STORY.length) { STORY[S.story.ch].say.forEach(([w, t]) => sceneModal(w, t)); showOpens(S.story.ch); } else storyFinale();
   renderGoals(); cityDirty = true; save();
 }
 function storyFinale() {
@@ -6756,15 +7074,15 @@ function storyFinale() {
       sceneModal('doc', `You did well: ${money(mine)} and a good story. I won’t judge, I signed the same paper. Though the garage is empty again, if you ever get bored.`, [{ t: 'Start something new', f() { save(); showTitle(); } }, { t: 'Keep playing anyway', sec: true }], '📖 A clean exit'); log(`📖 You sold the company to Monolith for ${money(v)}.`); renderGoals(); } }]);
 }
 function storyHTML() {
-  if (!storyOn()) return '';
+  if (!storyOn()) return stageOn() ? stageHTML() : '';
   if (S.story.end || S.story.ch >= STORY.length) return `<div class="chap"><small>The story</small><h4>${S.story.end === 'sold' ? 'A clean exit' : 'Independent'}</h4><div class="cg">Reach a $10M valuation<em>${money(valuation())}</em></div></div>`;
   const C = STORY[S.story.ch], f = (v, u) => u === '$' ? money(v) : v + (u || '');
-  return `<div class="chap"><small>Chapter ${S.story.ch + 1} of ${STORY.length}</small><h4>${C.t}</h4>${C.g.map(([l, cur, n, u]) => { const v = Math.max(0, cur()), ok = v >= n; return `<div class="cg${ok ? ' ok' : ''}"><span>${l}</span><em>${f(Math.min(v, n), u)} / ${f(n, u)}</em></div>`; }).join('')}</div>`;
+  return `<div class="chap"><small>Chapter ${S.story.ch + 1} of ${STORY.length}</small><h4>${C.t}</h4>${goalRows(C.g, f)}${opensHTML()}</div>`;
 }
 let storySig = '';
 function storyTick() {   // cheap: only redraws the card when a number on it changes
   const h = nextHTML() + storyHTML(); if (h !== storySig) { storySig = h; renderGoals(); }
-  storyCheck();
+  storyCheck(); stageCheck();
 }
 
 // ---------- team tasks: what people ask for in the buzz feed becomes work you give to someone ----------
@@ -6783,7 +7101,7 @@ const TASKS = {
 };
 const TK_N = { quality: 'Quality', sat: 'Satisfaction', buzz: 'Buzz', coverage: 'Support coverage', pipeline: 'Leads' };
 function tkUp(p, v) { const a = S[p] || 0, mx = { quality: 99, sat: 1, coverage: 1 }[p] ?? 1e9; S[p] = Math.min(mx, Math.max(a, a + v)); const q = S[p] - a, pc = p === 'sat' || p === 'coverage'; return [TK_N[p], '+' + (pc ? Math.round(q * 100) + '%' : Math.round(q * 10) / 10)]; }
-const teamTasks = () => S.tasks ||= [], taskOf = e => teamTasks().find(t => t.who === e.id), tasksOn = () => !!S && !S.trial;
+const teamTasks = () => S.tasks ||= [], taskOf = e => teamTasks().find(t => t.who === e.id), tasksOn = () => !!S && !S.trial && chap() >= 1;
 const tkFit = (e, k) => e.role === TASKS[k].role ? 1 : e.founder ? .75 : .5;   // people work faster on what they know
 const tkDays = (e, k, done = 0) => Math.max(1, Math.ceil((TASKS[k].d - done) * 14 / Math.max(1, effOf(e) * 6 * tkFit(e, k))));
 function ideaPost() {   // a customer asks for something the team can really do
@@ -6849,19 +7167,233 @@ const cityGoal = ['Win people over', 'Campaigns, places and events in a district
 const moveGoal = ['Get ready for a bigger office', 'The Office window shows exactly what is still missing to move.', 'Open Office', () => goWin('build')], moneyGoal = ['Earn more every month', 'More customers or a better price: campaigns bring leads, sales closes them.', 'Open Market', () => goWin('market')];
 const STEP = [
   [['Ship your first version', 'Developers fill the blue bar.', 'Open Product', () => goWin('product')], ['Hire your first teammate', 'You cannot build, sell and advertise alone. A second person doubles what gets done.', 'Open Hiring', () => goWin('hire')], ['Find your first customers', 'Campaigns bring leads. A fair price turns them into customers.', 'Open Market', () => goWin('market')]],
-  [['Show up around town', 'New events appear every few days. Meanwhile, visit a place on the map.', 'Open the city', () => goCity()], moveGoal, cityGoal], [cityGoal, moneyGoal, moveGoal],
-  [cityGoal, ['Make the product better', 'Each release raises quality. Developers build, designers polish.', 'Open Product', () => goWin('product')], moveGoal], [cityGoal, moneyGoal] ];
+  [['Show up around town', 'New events appear every few days. Meanwhile, visit a place on the map.', 'Open the city', () => goCity()], moveGoal, cityGoal], [cityGoal, moneyGoal, moveGoal, ['Rent a place in town', 'Go inside a few buildings and choose one: shops bring leads, warehouses lower costs, workshops speed up building.', 'Open the city', () => goCity(homeDist())]],
+  [cityGoal, ['Make the product better', 'Each release raises quality. Developers build, designers polish.', 'Open Product', () => goWin('product')], moveGoal, ['Buy your first building', 'It can be your own office or any place in town. Your card on the map shows the price and what the bank thinks.', 'Open the city', () => goCity(homeDist())]], [cityGoal, moneyGoal] ];
 function nextStep() {
   if (!S || S.over || S.trial || !mentorOn() || tutOn()) return null; const v = x => typeof x === 'function' ? x() : x;
   const n = NEXT.find(q => q.when()); if (n) return { t: v(n.t), w: v(n.w), b: n.b, go: n.go() };
   if (storyOn() && !S.story.end && S.story.ch < STORY.length) { const i = STORY[S.story.ch].g.findIndex(([, cur, need]) => cur() < need), s = STEP[S.story.ch][i]; if (s) return { t: s[0], w: s[1], b: s[2], go: s[3]() }; }
+  if (stageOn()) { const C = STAGES[stageI()], i = C.g.findIndex(([, cur, need]) => cur() < need), s = i >= 0 && C.go[i]; if (s) return { t: s[0], w: s[1], b: s[2], go: s[3]() }; }
   return { t: moneyGoal[0], w: moneyGoal[1], b: moneyGoal[2], go: moneyGoal[3]() };
 }
 const nextHTML = () => { const n = nextStep(); return n ? `<div class="nx"><small>👉 Next step</small><b>${n.t}</b><p>${n.w}</p><button type="button" class="btn" data-nx>${n.b}</button></div>` : ''; };
 document.addEventListener('click', e => { if (e.target.closest('[data-nx]')) { const n = nextStep(); sfx('pop'); n && n.go(); } });
 
+// ---------- the common thread: every chapter (or company stage, in the simulation) opens one more part of the game ----------
+const chap = () => storyOn() ? S.story.end ? 9 : S.story.ch : S.stage || 0;
+const DOPEN = { maple: 0, main: 1, campus: 1, docks: 2, center: 3, tech: 4 };
+const distOpen = k => !storyOn() || chap() >= DOPEN[k] || homeDist() === k, rentOpen = () => chap() >= 2, buyOpen = () => chap() >= 3;
+const OPENS = [null,
+  { ic: '🗺️', n: 'The city', d: 'Main Street and The Campus are open. Things happen there every few days, there are places to visit, and customers start asking for things your team can do.', s: 'You can now give tasks to your team: ideas arrive in the buzz feed.' },
+  { ic: '🔑', n: 'Places of your own', d: 'The Docks are open, and so are the doors. Go inside buildings, find out what is good and bad about each one, and rent one that helps you.', s: 'Landlords take you seriously now: you have paying customers. You can visit places on the map and rent one.' },
+  { ic: '🏦', n: 'Buying property', d: 'Downtown is open, and the bank wants to meet you. Buy a building to use it, rent it out or sell it later. Even your own office.', s: 'The bank lends to companies that make money, and yours does. You can now buy buildings, with or without a mortgage.' },
+  { ic: '🏢', n: 'Monolith’s home', d: 'Tech Park is open. It is her territory, and nothing in this city is off limits anymore.', s: 'You have a solid company. From here on, you choose where to grow.' } ];
+const openWord = i => storyOn() ? `Opens in chapter ${i + 1}` : `Opens in stage ${i + 1}`;
+function showOpens(i) {
+  const O = OPENS[i]; if (!O) return; const go = i === 1 && !storyOn() ? { t: 'Got it' } : { t: 'Show me on the map', f() { setTimeout(() => goCity(storyOn() ? { 1: 'main', 2: homeDist(), 3: homeDist(), 4: 'tech' }[i] : homeDist())(), 0); } };
+  if (storyOn()) sceneModal('doc', O.d, [go, { t: 'Later', sec: true }], `🔓 <span>New</span>: <span>${O.n}</span>`); else modal(`${O.ic} <span>New</span>: <span>${O.n}</span>`, `<p>${O.s}</p>`, i === 1 ? [go] : [go, { t: 'Later', sec: true }]);
+}
+const opensHTML = () => { const i = chap() + 1, O = OPENS[i]; return O ? `<p class="opn">🔒 <span>Next</span>: <b>${O.n}</b></p>` : ''; };
+// the simulation has no characters, only the stages a real company goes through
+const STAGES = [
+  { t: 'Build something', g: [['Launch your first version', () => S.version, 1], ['Test your price with real people', () => S.idea?.src?.wtp ? 1 : 0, 1]], go: [['Ship your first version', 'Developers fill the blue bar.', 'Open Product', () => goWin('product')], ['Test your price with real people', 'Until somebody tells you what they would pay, your price is a guess. Interviews are cheap, a pre-sale is honest.', 'Open Validate', () => goWin('validate')]] },
+  { t: 'Find customers', g: [['Win 10 customers', () => S.customers, 10], ['Measure how many customers leave', () => S.idea?.src?.churn ? 1 : 0, 1]], go: [['Find your first customers', 'Campaigns bring leads. A fair price turns them into customers.', 'Open Market', () => goWin('market')], ['Measure how many customers leave', 'If they leave faster than they arrive, more advertising only burns money.', 'Open Validate', () => goWin('validate')]] },
+  { t: 'Prove that it works', g: [['Profitable days in a row', () => S.streak, 7], ['Customer satisfaction', () => Math.round(S.sat * 100), 60, '%'], ['Months of costs saved in cash', () => runMonths(), 3]], go: [['Earn more than you spend', 'Banks and investors look at this first. Raise income or cut a cost until every day closes with a profit.', 'Open Finance', () => goWin('finance')], ['Keep customers happy', 'Quality and support decide who stays.', 'Open Product', () => goWin('product')], ['Build a cash cushion', 'One bad month should not close the company. Save, borrow or raise until you can pay three months of costs.', 'Open Finance', () => goWin('finance')]] },
+  { t: 'Grow without breaking', g: [['Reach $20k MRR', () => Math.round(mrr()), 20000, '$'], ['Team of 5', () => S.staff.length, 5]], go: [['Earn more every month', 'More customers or a better price: campaigns bring leads, sales closes them.', 'Open Market', () => goWin('market')], ['Build the team', 'Hire for whatever is slowing you down.', 'Open Hiring', () => goWin('hire')]] },
+  { t: 'A solid company', g: [['Reach a $5M valuation', () => Math.round(valuation()), 5e6, '$'], ['Months of costs saved in cash', () => runMonths(), 6]], go: [['Make the company worth more', 'Income that repeats, quality and buildings without debt all count.', 'Open Finance', () => goWin('finance')], ['Build a cash cushion', 'A solid company survives half a year without selling anything.', 'Open Finance', () => goWin('finance')]] } ];
+const runMonths = () => Math.floor(Math.max(0, S.cash) / Math.max(1, flows().tout * 30) * 10) / 10;
+const stageOn = () => !!S && !arcade() && !S.trial, stageI = () => Math.min(S.stage || 0, STAGES.length - 1);
+function stageCheck() {
+  if (!stageOn() || modalQ.length || tutOn()) return; const a = S.stage || 0; while ((S.stage || 0) < STAGES.length - 1 && STAGES[S.stage || 0].g.every(([, cur, n]) => cur() >= n)) S.stage = (S.stage || 0) + 1;
+  if ((S.stage || 0) > a) { log(`🧭 <span>${STAGES[S.stage].t}</span>`); showOpens(S.stage); renderGoals(); cityDirty = true; save(); }
+}
+const goalRows = (G, f) => G.map(([l, cur, n, u]) => { const v = Math.max(0, cur()), ok = v >= n; return `<div class="cg${ok ? ' ok' : ''}"><span>${l}</span><em>${f(Math.min(v, n), u)} / ${f(n, u)}</em></div>`; }).join('');
+const stageHTML = () => { const C = STAGES[stageI()]; return `<div class="chap"><small>Stage ${stageI() + 1} of ${STAGES.length}</small><h4>${C.t}</h4>${goalRows(C.g, (v, u) => u === '$' ? money(v) : v + (u || ''))}${opensHTML()}</div>`; };
+
+// ---------- properties: every one has its own price, size, state and traits. How you buy depends on who is playing ----------
+// 0 = casual (one price, one button) · 1 = student and challenger (guided mortgage) · 2 = simulation (appraisal, approval, taxes, vacancy)
+const propLv = () => !arcade() ? 2 : S.preset === 'student' || S.preset === 'challenger' || S.profile === 'learner' || CFG().incTax ? 1 : 0;
+// approximate yearly property tax and buying costs, as a share of the price
+const RE = { global: [.008, .05], us: [.011, .03], uk: [.015, .05], es: [.007, .1], mx: [.003, .06], br: [.01, .05], cl: [.01, .03], in: [.005, .08] };
+const PKIND = {   // m = size range, r = monthly rent per m² before the country factor, u = what it is good for
+  maple:  { ic: '🏠', n: 'House', m: [70, 180], r: 9, u: ['home', 'lab'], names: ['Number 9', 'The Blue Door', 'Orchard House', 'The Old Bakery', 'Chimney Corner', 'Swallow Cottage', 'The Long Porch', 'Clover House'] },
+  main:   { ic: '🏪', n: 'Shop', m: [45, 160], r: 22, u: ['shop', 'show'], names: ['The Corner Shop', 'Old Cinema', 'Clockmaker’s', 'The Glass Front', 'Record Store', 'Tailor’s House', 'The Arcade', 'Flower Stall'] },
+  docks:  { ic: '🏭', n: 'Warehouse', m: [200, 700], r: 6, u: ['store', 'lab'], names: ['Pier 4', 'The Rope Works', 'Cold Store', 'Customs House', 'The Boat Shed', 'Salt Warehouse', 'Crane Hall', 'The Cannery'] },
+  center: { ic: '🏢', n: 'Downtown office', m: [70, 220], r: 26, u: ['show', 'shop'], names: ['Exchange Court', 'The Clock Tower', 'Suite 1200', 'Marble Hall', 'The Mezzanine', 'Old Post Office', 'Notary House', 'Skyline 21'] },
+  tech:   { ic: '🔬', n: 'Lab', m: [90, 300], r: 20, u: ['lab', 'train'], names: ['Block C', 'The Greenhouse', 'Server Hall', 'Prototype House', 'The Hangar', 'Fiber One', 'Test Kitchen', 'The Cube'] },
+  campus: { ic: '🎒', n: 'Studio', m: [45, 150], r: 13, u: ['train', 'home'], names: ['The Attic', 'Lecture Room 5', 'The Print Room', 'Rowing Club', 'Old Library', 'The Dormitory', 'Chess Café', 'The Observatory'] },
+};
+const PUSE = {
+  shop:  { ic: '🛍️', n: 'Shop', b: .15, g: 'leads' }, show: { ic: '🤝', n: 'Meeting rooms', b: .12, g: 'conversion' }, lab: { ic: '🔧', n: 'Workshop', b: .18, g: 'build speed' },
+  store: { ic: '📦', n: 'Storage', b: .2, g: 'cost of each sale', neg: 1 }, train: { ic: '🎓', n: 'Training room', b: .08, g: 'team speed' }, home: { ic: '🛋️', n: 'Team house', b: 8, g: 'morale', pts: 1 },
+};
+const PTRAIT = {   // v = effect on what it is worth, u = effect on a use
+  corner: { ic: '📐', n: 'Corner spot', d: 'Seen from two streets.', v: 1.12, u: { shop: 1.35 } }, view: { ic: '🌅', n: 'Great view', d: 'Visitors always stop at the window.', v: 1.15, u: { show: 1.3, home: 1.25 } },
+  quiet: { ic: '🤫', n: 'Very quiet', d: 'You can hear yourself think.', v: 1.05, u: { lab: 1.3, train: 1.25 } }, tram: { ic: '🚋', n: 'Next to the tram', d: 'Easy to reach from everywhere.', v: 1.14, u: { shop: 1.2, show: 1.2, train: 1.15 } },
+  ceil: { ic: '📦', n: 'High ceilings', d: 'Twice the shelves on the same floor.', v: 1.06, u: { store: 1.4, lab: 1.1 } }, solar: { ic: '☀️', n: 'Solar panels', d: 'Costs less to run.', v: 1.08, cost: .6 },
+  damp: { ic: '💧', n: 'Damp walls', d: 'It gets worse faster than other buildings.', v: .84, bad: 1, wear: 2.5, u: { store: .7, home: .7 } }, wires: { ic: '⚡', n: 'Old wiring', d: 'Things break here more often.', v: .88, bad: 1, brk: 3 },
+  noisy: { ic: '🔊', n: 'Noisy neighbors', d: 'A drum school. Open every evening.', v: .9, bad: 1, u: { lab: .7, train: .7, home: .6 } }, ghost: { ic: '👻', n: 'Said to be haunted', d: 'Cheap for a reason. Shops love the story, tenants do not.', v: .8, bad: 1, let: 2, u: { shop: 1.3 } },
+};
+const P_BASE = () => [24, 90, 160][propLv()];   // price ÷ monthly rent: buying pays back fast in casual, and at a real-life pace in the simulation
+const wRate = () => Math.max(.03, CTRY().loan - .015 + (S.world.ir || 0));
+function town() {   // made once per game, from the game's own seed: nobody else gets this town
+  if (!S || S.trial) return null; if (S.world) return S.world;
+  const seed = (S.idea?.seed ?? Math.floor(Math.random() * 2 ** 31)) ^ 0x2f6e2b1, g = mulberry(seed), pk = a => a[Math.floor(g() * a.length)], r = (a, b) => a + g() * (b - a), mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(g() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const p = [], PL = cityPlan(), good = Object.keys(PTRAIT).filter(t => !PTRAIT[t].bad), bad = Object.keys(PTRAIT).filter(t => PTRAIT[t].bad);
+  DKEYS.forEach(k => { const K = PKIND[k], names = mix(K.names); mix(PL.lots.filter(l => l.k === k)).slice(0, 8).forEach((l, i) => { const t = []; if (g() < .62) t.push(pk(good)); if (g() < .42) t.push(pk(bad)); if (g() < .15) t.push(pk(good.filter(x => !t.includes(x))));
+    p.push({ i: p.length, k, n: names[i], m: Math.round(r(...K.m)), x: +l.x.toFixed(1), z: +l.z.toFixed(1), t, c: Math.round(r(25, 95)), a: +r(.86, 1.16).toFixed(3) }); }); });
+  OFFICES.forEach((o, i) => { const l = PL.homes[i]; p.push({ i: p.length, k: HOME_AT[i], hq: i, n: o.n, m: Math.round(o.w * o.d * 1.5), x: l.x + (i === 4 ? 3.4 : 0), z: l.z, t: [], c: 70, a: 1, seen: 1 }); });
+  return S.world = { seed, ir: 0, p, px: Object.fromEntries(DKEYS.map(k => [k, +r(.88, 1.14).toFixed(3)])), tr: {}, nx: S.day + 12, rv: S.day + 9 };
+}
+const sites = () => S.world ? S.world.p.filter(p => p.o === 'own' || p.o === 'rent') : [], myProps = () => S.world ? S.world.p.filter(p => p.o === 'own') : [], hqProp = i => S.world?.p.find(p => p.hq === i);
+const isHome = p => p.hq === S.office, pKind = p => PKIND[p.k], pIcon = p => p.hq != null ? OFFICES[p.hq].ic : pKind(p).ic;
+const pRent = (p, blind) => (p.hq != null ? officeRent(OFFICES[p.hq]) : p.m * pKind(p).r * CTRY().rent) * S.world.px[p.k] * (.7 + .6 * p.c / 100) / (p.hq != null ? 1.12 : 1) * (blind ? 1 : p.t.reduce((s, t) => s * PTRAIT[t].v, 1));   // blind = what the ad says, before anybody has looked inside
+const round3 = v => { const q = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, v))) - 2); return Math.round(v / q) * q; };
+const pValue = p => round3(pRent(p) * P_BASE()), pAsk = p => round3(pRent(p, 1) * P_BASE() * p.a), pLease = p => round3(pRent(p, 1) * p.a * 1.02);
+const useK = (p, u) => { const us = pKind(p).u, [a, b] = pKind(p).m; if (!us.includes(u)) return 0; return (us[0] === u ? 1 : .6) * clamp(p.m / ((a + b) / 2), .6, 1.6) * (.5 + p.c / 200) * p.t.reduce((s, t) => s * (PTRAIT[t].u?.[u] || 1), 1) * PUSE[u].b; };
+const useTxt = (u, v) => `${PUSE[u].neg ? '−' : '+'}${PUSE[u].pts ? Math.round(v) : Math.round(v * 100) + '%'}`;
+let PBC = {};   // what your buildings do for the company, added up once a day
+function pb(u) {
+  if (!S.world) return 0; if (PBC.s !== S || PBC.d !== S.day) { PBC = { s: S, d: S.day, v: {} }; sites().forEach(p => { if (PUSE[p.u] && !isHome(p)) PBC.v[p.u] = (PBC.v[p.u] || 0) + useK(p, p.u); }); }
+  return Math.min(PUSE[u].pts ? 25 : .5, PBC.v[u] || 0);
+}
+const pChanged = () => { PBC = {}; cityDirty = true; dirty = true; citySel && renderCard(); save(); };
+// ----- money -----
+const mPay = (bal, rate, months) => bal * (rate / 12) / (1 - Math.pow(1 + rate / 12, -months));
+const pTaxes = p => propLv() === 2 ? pValue(p) * RE[S.cfg.country][0] / 12 : 0, pCare = p => propLv() ? pValue(p) * (propLv() === 2 ? .014 : .01) / 12 * p.t.reduce((s, t) => s * (PTRAIT[t].cost || 1), 1) : 0;   // repairs, and insurance in the simulation
+const propEquity = () => S.world ? myProps().reduce((s, p) => s + pValue(p) - (p.mg ? p.mg.bal : 0), 0) : 0;
+function propBooks(quiet) {   // one day of rents, mortgages, taxes and wear
+  const a = { cost: 0, inc: 0, pay: 0, int: 0, dep: 0 }; if (!S.world) return a; const lv = propLv();
+  sites().forEach(p => {
+    if (p.o === 'rent') { a.cost += p.ls.r / 30; return; }
+    a.cost += (pTaxes(p) + pCare(p)) / 30; if (p.tn && !p.tn.late) a.inc += p.tn.r / 30;
+    if (lv === 2) { const d = p.b * .8 / 39 / 365; a.dep += d; p.dp = (p.dp || 0) + d; }   // the building (not the land) loses 1/39 of its price a year for taxes
+    if (p.mg) { const i = p.mg.bal * p.mg.rate / 360, y = Math.min(p.mg.bal + i, p.mg.pay / 30); p.mg.bal += i - y; p.mg.left -= 1 / 30; a.pay += y; a.int += i; if (p.mg.bal < 1) { delete p.mg; if (!quiet) { log(`🏠 Mortgage paid off: <b>${esc(p.n)}</b>`); toast('🏠 Mortgage paid off', 'good'); } } }
+    if (lv) p.c = Math.max(5, p.c - .04 * p.t.reduce((s, t) => s * (PTRAIT[t].wear || 1), 1));
+  });
+  return a;
+}
+const propFlow = () => { const lv = propLv(), a = { rent: 0, care: 0, pay: 0, inc: 0 }; sites().forEach(p => { if (p.o === 'rent') a.rent += p.ls.r / 30; else { a.care += (pTaxes(p) + pCare(p)) / 30; if (p.mg) a.pay += p.mg.pay / 30; if (p.tn && !p.tn.late) a.inc += p.tn.r / 30; } }); return a; };
+function sellNow(p, price, quiet) {   // pays the bank first, then you; the profit is taxed with the rest of the month
+  const lv = propLv(), fee = price * [0, .05, .06][lv], pen = p.mg && lv === 2 ? p.mg.bal * .01 : 0, net = price - fee - pen - (p.mg ? p.mg.bal : 0);
+  if (CFG().incTax) S.taxAcc += price - fee - pen - (p.b - (p.dp || 0)); S.cash += net; ['o', 'u', 'mg', 'tn', 'b', 'dp', 'sl', 'lu'].forEach(k => delete p[k]); p.a = 1.05; PBC = {};
+  if (!quiet) log(`🏠 Sold <b>${esc(p.n)}</b>: ${money(price)}`); return net;
+}
+function fireSale(quiet) {   // out of cash but not out of assets: the bank sells a building before the company goes under
+  while (S.cash < 0) { const p = myProps().map(q => [q, pValue(q) * .8 * .94 - (q.mg ? q.mg.bal * 1.01 : 0)]).filter(q => q[1] > 0).sort((a, b) => a[1] - b[1]).find((q, i, A) => q[1] >= -S.cash || i === A.length - 1)?.[0]; if (!p) return; const n = p.n, v = pValue(p) * .8, net = sellNow(p, v, quiet); if (!quiet) modal('🏦 Forced sale', `<p>You ran out of cash, so the bank sold <b>${esc(n)}</b> in a hurry, 20% below its value.</p><p class="note">After paying the debt you got ${money(net)}. Keep some cash aside: buildings are hard to sell fast.</p>`, [{ t: 'Continue' }]); }
+}
+// ----- each day -----
+const TREND = { up: ['A new tram line is coming', 'Everybody suddenly wants to live here', 'A famous school is moving in'], down: ['Road works for months', 'Too many empty buildings', 'A big employer is leaving'] };
+function propNewDay() {
+  const w = S.world; if (!w) return; const lv = propLv(), mine = sites(), H = k => mine.some(p => p.k === k);
+  DKEYS.forEach(k => { const t = w.tr[k], live = t && t.until > S.day; w.px[k] = clamp(w.px[k] * (1 + (live ? t.v : 0) + rand(-.0015, .0017)) + (1 - w.px[k]) * .0008, .55, 2.2); if (t && !live) delete w.tr[k]; });
+  if (S.day >= w.nx) { w.nx = S.day + Math.round(rand(12, 24)); const k = pick(DKEYS.filter(q => !w.tr[q])) || 'main', up = Math.random() < .55, m = pick(TREND[up ? 'up' : 'down']); w.tr[k] = { v: up ? rand(.004, .008) : -rand(.003, .007), until: S.day + Math.round(rand(15, 30)), m, up }; log(`🏘️ <span>${DIST[k].n}</span>: <span>${m}</span>`); if (H(k) || cityOn) toast(`🏘️ <b>${DIST[k].n}</b><br><span>${m}</span><br><span>${up ? 'Prices are going up' : 'Prices are going down'}</span>`, up ? 'good' : 'bad'); }
+  if (S.day % 30 === 0 && lv === 2) { w.ir = clamp((w.ir || 0) + rand(-.006, .006), -.02, .05); const v = myProps().filter(p => p.mg && !p.mg.fix); v.forEach(p => { p.mg.rate = Math.max(.03, p.mg.base + w.ir); p.mg.pay = mPay(p.mg.bal, p.mg.rate, Math.max(1, p.mg.left)); }); if (v.length) { toast(`🏦 Your variable rate is now ${(v[0].mg.rate * 100).toFixed(1)}%`); log(`🏦 Your variable rate is now ${(v[0].mg.rate * 100).toFixed(1)}%`); } }
+  myProps().forEach(p => {
+    const T = q => p.t.reduce((s, t) => s * (PTRAIT[t][q] || 1), 1);
+    if (p.u === 'let' && !p.tn && S.day >= p.lu) { p.tn = { r: round3(pRent(p) * (lv === 2 ? rand(.9, 1.03) : 1)) }; toast(`🔑 <b>${esc(p.n)}</b><br><span>${`New tenant: ${money(p.tn.r)}/mo`}</span>`, 'good'); log(`🔑 <b>${esc(p.n)}</b>: <span>${`New tenant: ${money(p.tn.r)}/mo`}</span>`); }
+    else if (p.tn && lv && !p.tn.late && Math.random() < .0018 * T('let') * (p.c < 35 ? 3 : 1)) { delete p.tn; p.lu = S.day + letDays(p); toast(`🔑 <b>${esc(p.n)}</b><br><span>The tenant moved out</span>`, 'bad'); log(`🔑 <b>${esc(p.n)}</b>: <span>The tenant moved out</span>`); }
+    else if (p.tn && lv === 2 && !p.tn.late && Math.random() < .0012 * T('let')) { p.tn.late = 1; modal('🔑 The tenant stopped paying', `<p><b>${esc(p.n)}</b></p><p>Going to court costs money and takes time. A payment plan is cheaper, but it may not work.</p>`, [{ t: `Go to court (${money(pRent(p))})`, f() { S.cash -= pRent(p); delete p.tn; p.lu = S.day + 30; } }, { t: 'Agree on a payment plan', sec: true, f() { if (Math.random() < .6) { p.tn.late = 0; p.tn.r = round3(p.tn.r * .92); toast('🔑 They are paying again, a little less', 'good'); } else { delete p.tn; p.lu = S.day + 15; toast('🔑 They left without paying', 'bad'); } } }]); }
+    if (lv && !modalQ.length && Math.random() < .0022 * T('brk') * (1.6 - p.c / 100)) { const c = round3(pValue(p) * rand(.006, .015)); modal('🔧 Something broke', `<p><b>${esc(p.n)}</b></p><p>${pick(['The boiler died on the coldest morning.', 'Water is coming through the ceiling.', 'Half of the lights went out.'])}</p>`, [{ t: `Fix it properly (${money(c)})`, cost: c, f() { S.cash -= c; p.c = Math.min(100, p.c + 3); pChanged(); } }, { t: `Patch it (${money(c * .3)})`, sec: true, f() { S.cash -= c * .3; p.c = Math.max(5, p.c - 10); pChanged(); } }]); }
+    if (p.sl && !modalQ.length && Math.random() < .07) { const v = round3(pValue(p) * rand(.9, 1.05)); modal('🏠 An offer', `<p>Somebody offers <b>${money(v)}</b> for <b>${esc(p.n)}</b>.</p><p>Your estimate is ${money(pValue(p))}.</p>${saleHTML(p, v)}`, [{ t: `Accept ${money(v)}`, f() { sellNow(p, v); pChanged(); } }, { t: 'Wait for a better one', sec: true }]); }
+  });
+  if (storyOn()) {
+    [...new Set(mine.filter(p => !isHome(p) && p.u && p.u !== 'let').map(p => p.k))].forEach(k => sway(k, .35));   // people get used to seeing you around
+    if (S.story.ch >= 2 && S.day >= w.rv) { w.rv = S.day + Math.round(rand(7, 13)); const L = w.p.filter(p => !p.o && p.hq == null && p.k === S.city.focus), p = L.length && w.p.filter(q => q.o === 'riv').length < 14 && pick(L);
+      const y = myProps().filter(q => !isHome(q)); if (y.length && Math.random() < .35 && !modalQ.length) { const q = pick(y), v = round3(pValue(q) * 1.3); sceneModal('vera', `<b>${esc(q.n)}</b>. <span>${`${money(v)}, today. It is more than it is worth and we both know it.`}</span>`, [{ t: `Sell it to Monolith (${money(v)})`, f() { const k = q.k; sellNow(q, v); q.o = 'riv'; sway(k, 0, 5); pChanged(); } }, { t: 'It is not for sale', sec: true, f() { sway(q.k, 2); } }], '🕴️ Vera wants your building'); }
+      else if (p) { p.o = 'riv'; sway(p.k, 0, 2.5); log(`🕴️ Monolith bought <b>${esc(p.n)}</b>`); if (p.seen || cityOn) toast(`🕴️ Monolith bought <b>${esc(p.n)}</b>`, 'bad'); } }
+  }
+  PBC = {}; cityDirty = true;
+}
+const letDays = p => [0, Math.round(rand(3, 8)), Math.round(rand(10, 40))][propLv()];
+const saleHTML = (p, v) => { const lv = propLv(), fee = v * [0, .05, .06][lv], pen = p.mg && lv === 2 ? p.mg.bal * .01 : 0; return [lv && kvs('Agent’s fee', '−' + money(fee)), p.mg && kvs('Pay back the mortgage', '−' + money(p.mg.bal)), pen && kvs('Early payment fee (1%)', '−' + money(pen)), kvs('You keep', money(v - fee - pen - (p.mg ? p.mg.bal : 0))), CFG().incTax && kvs('Profit that will be taxed', money(Math.max(0, v - fee - pen - (p.b - (p.dp || 0)))))].filter(Boolean).join(''); };
+// ----- buying: the same window grows with the level of the player -----
+let BD = null;
+const DEALS = [[1, 'Asking price'], [.95, '5% less'], [.9, '10% less']];
+function dealCalc(p, b) {
+  const lv = propLv(), price = round3(pAsk(p) * b.offer), app = pValue(p), loan = b.down >= 1 ? 0 : Math.round(Math.min(price, lv === 2 ? app : price) * (1 - b.down)), fees = price * [0, .02, RE[S.cfg.country][1]][lv] + (loan && lv === 2 ? loan * .01 : 0);
+  const rate = Math.max(.03, wRate() + (b.down < .3 && lv === 2 ? .005 : 0) - (b.fix ? 0 : .01)), pay = loan ? mPay(loan, rate, b.years * 12) : 0, cash = price - loan + fees, n = S.netHist.slice(-30), net = n.length ? n.reduce((x, y) => x + y, 0) / n.length * 30 : 0;
+  const home = isHome(p), saves = home ? rentNow() : pRent(p) * .75, own = pay + pTaxes(p) + pCare(p), cover = pay ? (net + saves - pTaxes(p) - pCare(p)) / pay : 9, need = lv === 2 ? 1.25 : 1.1;
+  const no = loan && !CFG().loans ? 'Bank loans are off in this game.' : cash > S.cash ? `You need ${money(cash)} in cash and you have ${money(Math.max(0, S.cash))}.` : loan && cover < need ? 'The bank says no: your income does not cover the payment with enough room.' : '';
+  return { price, app, loan, fees, rate, pay, cash, net, saves, own, cover, need, home, no };
+}
+function dealHTML() {
+  const p = town().p[BD.i], lv = propLv(), d = dealCalc(p, BD), ch = (k, L) => `<div class="prr">${L.map(([v, l]) => `<button type="button" class="chip${BD[k] === v ? ' on' : ''}" data-bd="${k}" data-v="${v}">${l}</button>`).join('')}</div>`, tip = t => `<p class="note">${t}</p>`;
+  if (lv === 0) return `<p>${d.home ? 'It becomes yours and you stop paying rent.' : 'It becomes yours. Use it, rent it out, improve it or sell it later.'}</p>${kvs('Price', money(d.price))}${d.home ? kvs('Rent you stop paying', money(rentNow()) + '/mo') : kvs('It could earn as a rental', money(pRent(p)) + '/mo')}${d.no ? `<p class="pno">${d.no}</p>` : ''}`;
+  let h = '';
+  if (!(p.no > S.day)) h += `<div class="cat">Your offer</div>${ch('offer', DEALS)}${tip('The lower you go, the easier it is that the seller says no.')}`;
+  h += `<div class="cat">How you pay</div>${ch('down', lv === 1 ? [[1, 'All cash'], [.25, 'Mortgage, 25% down']] : [[1, 'All cash'], [.5, '50% down'], [.35, '35% down'], [.25, '25% down']])}`;
+  if (d.loan) { h += lv === 2 ? `<div class="cat">Years</div>${ch('years', [[10, '10 years'], [20, '20 years'], [30, '30 years']])}<div class="cat">Interest rate</div>${ch('fix', [[1, 'Fixed'], [0, 'Variable']])}${tip(BD.fix ? 'A fixed rate never changes. You pay a little more for that calm.' : 'A variable rate starts lower and moves every month with the market.')}` : tip('With a mortgage the bank pays 75% now. You pay it back every month for 20 years, plus interest.'); }
+  const why = d.no ? `<p class="pno">${d.no}</p>` : d.cash > S.cash * .8 ? '<p class="pno">This would leave you with very little cash. Keep enough for a couple of bad months.</p>' : ''; if (lv === 2 && d.app < d.price * .97) h += tip('The bank thinks it is worth less than the price, so it lends less and you put in the difference.'); if (d.loan) h += tip(`The bank wants your monthly profit plus rent to be at least ${d.need} times the payment. That margin protects you in a bad month.`);
+  h = `<div>${h}${why}</div><div>`; h += `<div class="cat">The numbers</div>${kvs('Price', money(d.price))}${lv === 2 ? kvs('Bank’s appraisal', money(d.app)) : ''}${d.loan ? kvs('The bank lends', money(d.loan)) : ''}${kvs('Buying costs (notary, registry, taxes)', money(d.fees))}${kvs('<b>Cash you need today</b>', money(d.cash))}`;
+  if (d.loan) h += `${kvs('Interest rate', (d.rate * 100).toFixed(1) + '%')}${kvs('Monthly payment', money(d.pay))}${kvs('Interest over the whole loan', money(d.pay * BD.years * 12 - d.loan))}`;
+  h += `${lv === 2 ? kvs('Property tax', money(pTaxes(p)) + '/mo') : ''}${kvs(lv === 2 ? 'Insurance and repairs' : 'Repairs', money(pCare(p)) + '/mo')}${d.home ? kvs('Rent you stop paying', money(rentNow()) + '/mo') : kvs('It could earn as a rental', money(pRent(p)) + '/mo')}`;
+  if (d.loan) h += kvs('Income ÷ payment', `${d.cover < 0 ? '0.00' : Math.min(99, d.cover).toFixed(2)} / ${d.need.toFixed(2)}`);
+  return h + '</div>';
+}
+const dealBtn = () => { const b = document.querySelector('#mbtns .btn'); if (b && document.getElementById('bd')) b.disabled = !!dealCalc(town().p[BD.i], BD).no; };
+function buyDlg(i) {
+  const p = town()?.p[i]; if (!p || p.o === 'own' || p.o === 'riv') return; const lv = propLv(); BD = { i, offer: 1, down: lv && CFG().loans ? .25 : 1, years: 20, fix: 1 };
+  modal(`${pIcon(p)} <span>Buy</span> <span>${esc(p.n)}</span>`, `<div id="bd"${lv ? ' class="two2"' : ''}>${dealHTML()}</div>`, [{ t: lv ? 'Make the offer' : 'Buy it', f: () => closeDeal(p) }, { t: 'Not now', sec: true }]); dealBtn();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-bd]'); if (!b || !BD) return; BD[b.dataset.bd] = +b.dataset.v; sfx('pop'); document.getElementById('bd').innerHTML = dealHTML(); dealBtn(); });
+function closeDeal(p) {
+  const d = dealCalc(p, BD); if (d.no) return; const luck = h1(S.world.seed % 9973 + p.i * 7 + BD.offer * 100 + Math.floor(S.day / 10));
+  if (BD.offer < 1 && luck > (BD.offer === .95 ? .62 : .32)) { p.no = S.day + 10; return setTimeout(() => modal('🏠 The seller said no', '<p>They will not listen to lower offers for some days. The asking price is still open.</p>', [{ t: 'Continue' }]), 0); }
+  if (p.ls) S.cash += p.ls.dep; delete p.ls; const had = p.u; S.cash -= d.cash; p.o = 'own'; p.b = d.price + d.fees; p.dp = 0; p.seen = 1; p.u = had; if (d.loan) p.mg = { bal: d.loan, rate: d.rate, base: d.rate - (S.world.ir || 0), pay: d.pay, left: BD.years * 12, fix: BD.fix };
+  sfx('launch'); celebrate(`🔑 ${p.n}`, 'It is yours'); log(`🔑 Bought <b>${esc(p.n)}</b>: ${money(d.price)}`); if (storyOn()) sway(p.k, 3); track('property', 'Property bought'); pChanged(); worldDirty = true;
+}
+function rentDlg(i) {
+  const p = town().p[i], lv = propLv(), r = pLease(p), dep = r * [0, 1, 2][lv];
+  modal(`${pIcon(p)} <span>Rent</span> <span>${esc(p.n)}</span>`, `<p>You can use it right away.</p>${kvs('Rent', money(r) + '/mo')}${dep ? kvs('Deposit (you get it back)', money(dep)) : ''}${lv === 2 ? '<p class="note">The contract lasts 12 months. Leaving earlier costs two months of rent.</p>' : ''}`, [{ t: 'Rent it', cost: dep || 1, f() { S.cash -= dep; p.o = 'rent'; p.ls = { r, dep, till: S.day + 360 }; p.u = pKind(p).u[0]; p.seen = 1; log(`🔑 Rented <b>${esc(p.n)}</b>: ${money(r)}/mo`); sfx('good'); pChanged(); } }, { t: 'Not now', sec: true }]);
+}
+function propAct(a, i, v) {
+  const w = town(), p = w && w.p[i], lv = propLv(); if (!p) return; const val = pValue(p);
+  if (a === 'visit') { const c = lv === 2 && p.hq == null ? 250 : 0; if (S.cash < c) return; S.cash -= c; p.seen = 1; w.vis = (w.vis || 0) + 1; sfx('pop'); if (storyOn() && Math.random() < .28) { const [t, f] = pick(FINDS); f(p); setTimeout(() => modal('🔎 You found something', `<p>${t}</p>`, [{ t: 'Continue' }]), 0); } pChanged(); }
+  else if (a === 'buy') buyDlg(i); else if (a === 'rent') rentDlg(i);
+  else if (a === 'use') { if (p.tn && v !== 'let') { const c = lv ? pRent(p) : 0; return modal('🔑 There is a tenant inside', `<p>${lv ? 'Ending the contract early costs one month of rent.' : 'They will leave today.'}</p>`, [{ t: c ? `End the contract (${money(c)})` : 'End the contract', cost: c, f() { S.cash -= c; delete p.tn; p.u = v; pChanged(); } }, { t: 'Leave it as it is', sec: true }]); } if (p.u === v) return; p.u = v; if (v === 'let') { delete p.sl; p.lu = S.day + letDays(p); if (!lv) p.tn = { r: round3(pRent(p)) }; } sfx('good'); pChanged(); }
+  else if (a === 'fix') { const c = round3(val * .11); modal('🔨 Renovate', `<p>Better state means more rent, more value and more of what it does for you.</p>${kvs('Cost', money(c))}${kvs('State', `${Math.round(p.c)} → ${Math.min(100, Math.round(p.c) + 25)}`)}`, [{ t: `Renovate (${money(c)})`, cost: c, f() { S.cash -= c; p.b += c; p.c = Math.min(100, p.c + 25); sfx('good'); pChanged(); } }, { t: 'Not now', sec: true }]); }
+  else if (a === 'sell') { if (lv === 2) { if (p.sl) { delete p.sl; return pChanged(); } modal('🏠 Put it up for sale?', `<p>Offers arrive in the next weeks. Selling a building takes time.</p>${kvs('Your estimate', money(val))}${saleHTML(p, val)}`, [{ t: 'Put it up for sale', f() { p.sl = 1; pChanged(); } }, { t: 'Not now', sec: true }]); } else modal('🏠 Sell it?', `${kvs('Price', money(val))}${saleHTML(p, val)}`, [{ t: 'Sell', f() { sellNow(p, val); sfx('coin'); pChanged(); } }, { t: 'Not now', sec: true }]); }
+  else if (a === 'leave') { const c = lv === 2 && S.day < p.ls.till ? p.ls.r * 2 : 0; modal('🔑 Leave this place?', `${p.ls.dep ? kvs('Deposit you get back', money(p.ls.dep)) : ''}${c ? kvs('Leaving early', '−' + money(c)) : ''}`, [{ t: 'Leave', f() { S.cash += p.ls.dep - c; delete p.o; delete p.ls; delete p.u; pChanged(); } }, { t: 'Stay', sec: true }]); }
+  else if (a === 'mort') { const m = p.mg, r2 = Math.max(.03, wRate()), pen = lv === 2 ? m.bal * .01 : 0, y = Math.max(5, Math.ceil(m.left / 12)), top = Math.round(val * .7), out = top - m.bal * 1.02, can = m.bal * 1.02, P = (b, yy) => mPay(b, r2, yy * 12), inc = S.netHist.slice(-30).reduce((s, x) => s + x, 0) / Math.max(1, Math.min(30, S.netHist.length)) * 30 + m.pay, ok = b => inc / P(b, 20) >= 1.25;
+    modal('🏦 Mortgage', `${kvs('You still owe', money(m.bal))}${kvs('Monthly payment', money(m.pay))}${kvs('Interest rate', (m.rate * 100).toFixed(1) + '%')}${kvs('Time left', `${(m.left / 12).toFixed(1)} years`)}${lv === 2 ? `<p class="note">${`The market rate today is ${(r2 * 100).toFixed(1)}%. Refinancing costs 2% of the debt.`}</p>` : ''}`,
+      [{ t: `Pay it all (${money(m.bal + pen)})`, cost: m.bal + pen, f() { S.cash -= m.bal + pen; delete p.mg; toast('🏠 Mortgage paid off', 'good'); pChanged(); } },
+        m.bal > 2000 && { t: `Pay ${money(round3(m.bal * .1))} extra`, sec: true, cost: round3(m.bal * .1), f() { const x = round3(m.bal * .1); S.cash -= x; m.bal -= x; m.pay = mPay(m.bal, m.rate, Math.max(1, m.left)); pChanged(); } },
+        lv === 2 && r2 < m.rate - .001 && ok(can) && { t: `Refinance at ${(r2 * 100).toFixed(1)}% (${money(P(can, y))}/mo)`, sec: true, f() { Object.assign(m, { bal: can, rate: r2, base: r2 - (S.world.ir || 0), left: y * 12, pay: P(can, y), fix: 1 }); pChanged(); } },
+        lv === 2 && out > val * .05 && ok(top) && { t: `Take out ${money(out)} against the building`, sec: true, f() { S.cash += out; Object.assign(m, { bal: top, rate: r2, base: r2 - (S.world.ir || 0), left: 240, pay: P(top, 20), fix: 1 }); log(`🏦 Took ${money(out)} out of <b>${esc(p.n)}</b>`); pChanged(); } }, { t: 'Close', sec: true }].filter(Boolean)); }
+}
+const FINDS = [   // small surprises for people who go and look
+  ['Behind a false wall there was a box of old coins. A collector paid you $400 for them.', () => { S.cash += 400; }], ['The neighbor asked what you do and signed up on the spot. Leads +3.', () => { S.pipeline += 3; }],
+  ['You met an old carpenter who told the whole street about you. Support here +5.', p => sway(p.k, 5)], ['There was a cat inside. The team voted. Morale +5.', () => S.staff.forEach(e => e.morale = Math.min(100, e.morale + 5))],
+  ['An old poster gave you an idea for a campaign. Buzz +6.', () => { S.buzz += 6; }], ['A retired engineer left notes on the wall that solve half of your problem. Build progress +8%.', () => { S.devProg += verCost() * .08; }] ];
+// ----- the card on the map -----
+const pTitle = p => `${pIcon(p)} <span>${esc(p.n)}</span>`, pTraits = p => p.t.map(t => `<span class="ptr${PTRAIT[t].bad ? ' bad' : ''}" title="${PTRAIT[t].d}"><b>${PTRAIT[t].ic} <span>${PTRAIT[t].n}</span></b><small>${PTRAIT[t].d}</small></span>`).join('');
+function propCard(p) {
+  const row = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`, B = (a, t, sec, v = '') => `<button class="btn${sec ? ' sec' : ''}" data-pr="${a}" data-i="${p.i}" data-v="${v}">${t}</button>`, lv = propLv(), home = isHome(p), K = pKind(p), st = p.c >= 75 ? 'Very good' : p.c >= 50 ? 'Good' : p.c >= 30 ? 'Worn' : 'In ruins';
+  let h = `<h3>${pTitle(p)}</h3><p class="note"><span>${DIST[p.k].n}</span> · <span>${p.hq != null ? 'Office' : K.n}</span> · ${p.m} m²</p>`; const T = S.world.tr[p.k]; if (T) h += `<p class="note">${T.up ? '📈' : '📉'} <span>${T.m}</span></p>`;
+  if (p.o === 'riv') return h + '<p>Monolith owns this one. The windows are purple now.</p>';
+  if (!p.seen) return h + `<p>You have not been inside. The ad only shows the nice photos.</p><div class="clist">${row('Asking price', money(pAsk(p)))}${row('Rent', money(pLease(p)) + '/mo')}</div>${B('visit', lv === 2 ? `🔎 Send an inspector (${money(250)})` : '🔎 Go inside and look')}`;
+  h += pTraits(p);
+  const uses = K.u.map(u => [u, `${PUSE[u].ic} ${PUSE[u].n}`]);
+  if (!p.o) return h + `<div class="clist">${row('State', `<span>${st}</span> (${Math.round(p.c)})`)}${row('Asking price', money(pAsk(p)))}${row('We think it is worth', money(pValue(p)))}${home || p.hq != null ? '' : row('Rent', money(pLease(p)) + '/mo')}${p.hq == null ? K.u.map(u => row(`${PUSE[u].ic} <span>${PUSE[u].n}</span>`, `${useTxt(u, useK(p, u))} <span>${PUSE[u].g}</span>`)).join('') : ''}</div>${buyOpen() ? B('buy', lv ? '🏦 Buy…' : `Buy (${money(pAsk(p))})`) : `<p class="note">🔒 <span>Buying property</span>: <span>${openWord(3)}</span></p>`}${p.hq == null ? B('rent', `Rent (${money(pLease(p))}/mo)`, buyOpen()) : ''}`;
+  h += `<div class="clist">${p.o === 'own' ? row('Your estimate', money(pValue(p))) + (p.mg ? row('You still owe', money(p.mg.bal)) + row('Monthly payment', money(p.mg.pay)) : '') : row('Rent', money(p.ls.r) + '/mo')}${row('State', `<span>${st}</span> (${Math.round(p.c)})`)}${p.o === 'own' && lv ? row('Taxes and repairs', money(pTaxes(p) + pCare(p)) + '/mo') : ''}${p.tn ? row('Tenant pays', p.tn.late ? '$0' : money(p.tn.r) + '/mo') : ''}</div>`;
+  if (!home) h += `<p class="note">${p.u === 'let' ? p.tn ? 'Rented out.' : 'Looking for a tenant.' : PUSE[p.u] ? `<b>${useTxt(p.u, useK(p, p.u))}</b> <span>${PUSE[p.u].g}</span>` : 'Empty. Choose what to do with it.'}</p><div class="prr">${[...uses, ...(p.o === 'own' ? [['let', '🔑 Rent it out']] : [])].map(([u, l]) => `<button type="button" class="chip${p.u === u ? ' on' : ''}" data-pr="use" data-i="${p.i}" data-v="${u}">${l}</button>`).join('')}</div>`;
+  if (p.o === 'rent') return h + (buyOpen() ? B('buy', lv ? '🏦 Buy…' : `Buy (${money(pAsk(p))})`, 1) : '') + B('leave', 'Leave this place', 1);
+  return h + (p.c < 95 ? B('fix', '🔨 Renovate', 1) : '') + (p.mg ? B('mort', '🏦 Mortgage', 1) : '') + B('sell', p.sl ? 'Take it off the market' : '🏠 Sell', 1);
+}
+function propPins() {
+  const w = town(); if (!w) return []; return w.p.filter(p => distOpen(p.k) && (p.hq == null || (p.o === 'own' && !isHome(p)) || p.hq === S.office + 1 && p.hq !== 4 && buyOpen())).map(p => ({ id: 'pr:' + p.i, c: 'pr' + (p.o === 'own' || p.o === 'rent' ? ' me' : p.o === 'riv' ? ' rv' : p.seen ? '' : ' un'), x: p.x, y: { center: 9, tech: 6 }[p.k] || 4, z: p.z, h: `<i class="pi" style="font-style:normal">${p.o === 'riv' ? '🕴️' : p.o && PUSE[p.u] ? PUSE[p.u].ic : p.u === 'let' ? '🔑' : pIcon(p)}</i><div><b>${esc(p.n)}</b>${p.o ? '' : `<small>${money(pAsk(p))}</small>`}</div>` }));
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-pr]'); if (!b || !S) return; const i = +b.dataset.i; if (b.dataset.pr === 'go') { const p = town().p[i]; if (!cityOn) toggleCity(true); if (!cityOn) return; cc.goal = { x: p.x, z: p.z, dist: 46, yaw: 0, pitch: 1.02 }; citySel = isHome(p) ? 'hq' : 'pr:' + i; renderCard(); renderPins(); } else propAct(b.dataset.pr, i, b.dataset.v); });
+function propList() {   // in the Finance window
+  if (!S.world || S.trial) return ''; const L = sites(); if (!L.length) return ''; return sec('fin:prop', 'Properties', `${kvs('What you own, minus debt', money(propEquity()))}${L.map(p => `<button type="button" class="row" data-pr="go" data-i="${p.i}"><div class="grow"><b>${pTitle(p)}</b><small>${p.o === 'own' ? money(pValue(p)) : money(p.ls.r) + '/mo'} · <span>${isHome(p) ? 'Your office' : p.u === 'let' ? p.tn ? 'Rented out.' : 'Looking for a tenant.' : PUSE[p.u] ? PUSE[p.u].n : 'Empty'}</span></small></div></button>`).join('')}`);
+}
+
 // ---------- the plan of the city: coast, river, curved streets, and lots that face the street they are on ----------
 const smoothPts = (p, n, closed) => { const a = new THREE.CatmullRomCurve3(p.map(([x, z]) => new THREE.Vector3(x, 0, z)), !!closed, 'centripetal').getSpacedPoints(n).map(v => [v.x, v.z]); return closed ? a.slice(0, -1) : a; };
+// the island grows by scaling its outline; roads and buildings keep their size, so there is room for more of them
+const MK = 1.3, grow = a => a.map(([x, z]) => [x * MK, z * MK]);
+Object.values(DIST).forEach(D => { D.cx *= MK; D.cz *= MK; }); Object.values(PLACES).forEach(q => { q.at = q.at.map(v => v * MK); }); MONO[0] *= MK; MONO[1] *= MK;
 const inPoly = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if (b > z !== e > z && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 const segD = (P, x, z, closed) => { let m = 1e9; for (let i = 0; i < P.length - (closed ? 0 : 1); i++) { const [a, b] = P[i], [c, d] = P[(i + 1) % P.length], u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1), p = a + u * t - x, q = b + v * t - z; m = Math.min(m, p * p + q * q); } return Math.sqrt(m); };
 const offsetPts = (P, d, closed) => P.map(([x, z], i) => { const n = P.length, a = P[closed ? (i + n - 1) % n : Math.max(0, i - 1)], b = P[closed ? (i + 1) % n : Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / l * d, z + (b[0] - a[0]) / l * d]; });
@@ -6878,9 +7410,9 @@ const STREETS = [   // [half width, points]: the first three are avenues
 let PLAN = null;
 function cityPlan() {
   if (PLAN) return PLAN;
-  const rng = mulberry(77), r = (a, b) => a + rng() * (b - a), coast = smoothPts(COAST, 180, true), river = smoothPts(RIVER, 90), polys = Object.fromEntries(DKEYS.map(k => [k, smoothPts(DPOLY[k], 72, true)]));
-  const inward = Math.sign(COAST.reduce((s, [x, z], i) => { const [a, b] = COAST[(i + 1) % COAST.length]; return s + x * b - a * z; }, 0)), ringP = offsetPts(smoothPts(COAST, 44, true), 4.4 * inward, true);
-  const roads = STREETS.map(([hw, p]) => { const closed = p === 'ring', q = closed ? ringP : p, len = new THREE.CatmullRomCurve3(q.map(([x, z]) => new THREE.Vector3(x, 0, z)), closed, 'centripetal').getLength(), pts = smoothPts(q, Math.round(len / .8), closed); return { hw, sw: hw > 1.4 ? 1.1 : .9, pts, closed, len }; });
+  const rng = mulberry(77), r = (a, b) => a + rng() * (b - a), coast = smoothPts(grow(COAST), 220, true), river = smoothPts(grow(RIVER), 110), polys = Object.fromEntries(DKEYS.map(k => [k, smoothPts(grow(DPOLY[k]), 84, true)]));
+  const inward = Math.sign(COAST.reduce((s, [x, z], i) => { const [a, b] = COAST[(i + 1) % COAST.length]; return s + x * b - a * z; }, 0)), ringP = offsetPts(smoothPts(grow(COAST), 44, true), 4.4 * inward, true);
+  const roads = STREETS.map(([hw, p]) => { const closed = p === 'ring', q = closed ? ringP : grow(p), len = new THREE.CatmullRomCurve3(q.map(([x, z]) => new THREE.Vector3(x, 0, z)), closed, 'centripetal').getLength(), pts = smoothPts(q, Math.round(len / .8), closed); return { hw, sw: hw > 1.4 ? 1.1 : .9, pts, closed, len }; });
   const lots = [], hit = (l, x, z, m = 0) => { const a = x - l.x, b = z - l.z, c = Math.cos(l.ry), s = Math.sin(l.ry); return Math.abs(a * c - b * s) < l.w / 2 + m && Math.abs(a * s + b * c) < l.d / 2 + m; };
   const roadD = (x, z, skip) => { let m = 1e9; for (const R of roads) { if (R === skip) continue; const w = R.hw + R.sw, L = (m + w) * (m + w); let q = L; for (const p of R.pts) { const a = p[0] - x, b = p[1] - z, d = a * a + b * b; if (d < q) q = d; } if (q < L) m = Math.sqrt(q) - w; } return m; }, riverD = (x, z) => segD(river, x, z) - 2.9;
   const clear = (x, z, m) => inPoly(coast, x, z) && segD(coast, x, z, true) > 1 + m && riverD(x, z) > m && roadD(x, z) > m;
@@ -6890,17 +7422,17 @@ function cityPlan() {
   const distOf = (x, z) => DKEYS.find(k => inPoly(polys[k], x, z));
   const reserve = (wx, wz, w, d, dist) => { const c = []; roads.forEach(R => R.pts.forEach(([x, z], i) => { if (Math.hypot(x - wx, z - wz) < 17) [[-1, 0], [1, 0], [-1, .7], [1, .7]].forEach(([s, bk]) => { const l = lotAt(R, i, s, w, d, bk); l.q = Math.hypot(l.x - wx, l.z - wz) + (Math.cos(l.ry) < -.2 ? 5 : 0) + (distOf(l.x, l.z) === dist ? 0 : 40); c.push(l); }); })); c.sort((a, b) => a.q - b.q); const l = c.find(fits) || { x: wx, z: wz, ry: 0, w, d }; l.keep = true; lots.push(l); return l; };   // the front should face the camera if it can
   // your four homes stand on straight streets, next to the same neighbors you see from inside
-  const homes = [[-37, 14.6, 13.6, 5], [3.6, 9.7, 12.2, 5], [-35.8, -16.8, 14, 5.8], [5.2, -23.9, 8.4, 6]].map(([x, z, w, d], i) => { const l = { x, z, w, d, ry: 0, keep: true, home: i }; HOME_POS[i] = [x, z]; lots.push(l); return l; }); homes.push(homes[3]); HOME_POS[4] = HOME_POS[3];
+  const homes = [[-48.1, 20.4, 13.6, 5], [4.7, 14.05, 12.2, 5], [-46.5, -20.25, 14, 5.8], [6.8, -29.45, 8.4, 6]].map(([x, z, w, d], i) => { const l = { x, z, w, d, ry: 0, keep: true, home: i }; HOME_POS[i] = [x, z]; lots.push(l); return l; }); homes.push(homes[3]); HOME_POS[4] = HOME_POS[3];
   const mono = reserve(...MONO, 7, 7, 'tech'), place = {}, sz = { market: [6.6, 6.4], campus: [9.4, 7], park: [7.6, 7], bank: [6.6, 6.6], cafe: [5, 6.4] };
   Object.entries(PLACES).forEach(([k, p]) => { const [w, d] = sz[k] || [6, 5.4]; place[k] = reserve(...p.at, w, d, p.dist); p.at = [place[k].x, place[k].z]; });
   MONO[0] = mono.x; MONO[1] = mono.z;
   const size = { maple: () => [r(4.6, 5.6), r(5, 6)], main: () => [r(4.7, 5.1), r(4.8, 5.4)], docks: () => [r(5.4, 6.4), r(4.8, 5.4)], center: () => [r(4.6, 6), r(4.6, 5.8)], tech: () => [r(5.2, 6.6), r(5, 6)], campus: () => [r(5.4, 7), r(5, 6)] };
   [...roads.slice(3), ...roads.slice(0, 3)].forEach(R => [-1, 1].forEach(s => { for (let i = 1; i < R.pts.length - 1; i++) { const [x, z] = R.pts[i], g = lotAt(R, i, s, 4, 4), k = distOf(g.x, g.z); if (!k) continue; const [w, d] = size[k](), l = [[.84, 0], [.84, .5], [.74, .2], [.74, 1], [.66, .3], [.66, 1.2]].map(([m, b]) => lotAt(R, i, s, w * m, d * m, b)).find(fits); if (l) { l.k = k; lots.push(l); i += Math.floor(w / .8 * (k === 'maple' || k === 'campus' ? r(.95, 1.3) : .86)); } } }));
   for (let a = 0; a < 1500; a++) {   // a second row behind the street, turned like its nearest road
-    const x = r(-50, 50), z = r(-34, 32), k = distOf(x, z); if (!k || !clear(x, z, 1.6) || (k === 'campus' && rng() < .6)) continue; let q = 1e9, t = 0; roads.forEach(R => R.pts.forEach(([c, d]) => { const e = (c - x) * (c - x) + (d - z) * (d - z); if (e < q) { q = e; t = Math.atan2(c - x, d - z); } }));
+    const x = r(-65, 65), z = r(-44, 42), k = distOf(x, z); if (!k || !clear(x, z, 1.6) || (k === 'campus' && rng() < .6)) continue; let q = 1e9, t = 0; roads.forEach(R => R.pts.forEach(([c, d]) => { const e = (c - x) * (c - x) + (d - z) * (d - z); if (e < q) { q = e; t = Math.atan2(c - x, d - z); } }));
     const [w, d] = size[k](), l = { x, z, ry: t, w: w * .7, d: d * .7, k }; if (fits(l)) lots.push(l);
   }
-  const free = (x, z, m) => clear(x, z, m) && !lots.some(l => hit(l, x, z, m)), trees = []; for (let i = 0, a = 0; i < 230 && a < 5000; a++) { const x = r(-54, 54), z = r(-37, 35), k = distOf(x, z), s = r(.6, 1.1); if ((k && k !== 'maple' && k !== 'campus' && rng() < .72) || !free(x, z, .55 * s) || trees.some(t => Math.hypot(t[0] - x, t[1] - z) < 1.2)) continue; trees.push([x, z, s]); i++; }
+  const free = (x, z, m) => clear(x, z, m) && !lots.some(l => hit(l, x, z, m)), trees = []; for (let i = 0, a = 0; i < 330 && a < 7000; a++) { const x = r(-70, 70), z = r(-48, 46), k = distOf(x, z), s = r(.6, 1.1); if ((k && k !== 'maple' && k !== 'campus' && rng() < .72) || !free(x, z, .55 * s) || trees.some(t => Math.hypot(t[0] - x, t[1] - z) < 1.2)) continue; trees.push([x, z, s]); i++; }
   roads.forEach(R => { R.jn = []; roads.forEach(o => { if (o === R) return; const near = []; R.pts.forEach(([x, z], i) => { let q = 1e9, k = 0; o.pts.forEach(([a, b], j) => { const e = Math.hypot(a - x, b - z); if (e < q) { q = e; k = j; } }); near.push([q, k]); });
     near.forEach(([q, k], i) => { const end = !R.closed && (i < 4 || i > near.length - 5) || !o.closed && (k < 4 || k > o.pts.length - 5); if (q < (end ? 3.2 : .9) && near.slice(Math.max(0, i - 6), i + 7).every(n => n[0] >= q) && !R.jn.some(n => n.o === o && Math.abs(n.i - i) < 7)) R.jn.push({ i, o, k }); }); }); });
   return PLAN = { coast, river, polys, roads, lots, mono, place, homes, trees, roadD, riverD, distOf, inward, clear };
@@ -6915,7 +7447,7 @@ function ribbonGeo(P, w, closed, shift = 0) {
 }
 const flat = (list, g, c, y, k) => list.push({ g, w: 1, h: 1, d: 1, c, x: 0, y, z: 0, k });
 function coastTex(P) {   // distance to the beach, baked once: the waves follow the real shoreline
-  const w = 180, h = 140, a = new Uint16Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = i + .5 - 90, z = j + .5 - 70, d = segD(P, x, z, true) * (inPoly(P, x, z) ? -1 : 1), q = (j * w + i) * 4; a[q] = a[q + 1] = a[q + 2] = THREE.DataUtils.toHalfFloat(d); a[q + 3] = 15360; }
+  const w = 220, h = 170, a = new Uint16Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = i + .5 - 110, z = j + .5 - 85, d = segD(P, x, z, true) * (inPoly(P, x, z) ? -1 : 1), q = (j * w + i) * 4; a[q] = a[q + 1] = a[q + 2] = THREE.DataUtils.toHalfFloat(d); a[q + 3] = 15360; }
   const t = new THREE.DataTexture(a, w, h, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
 function pathTex(roads) {   // sidewalks as rows of a texture, so the GPU can walk the crowd along them
@@ -6947,10 +7479,10 @@ function buildCity() {
   const shop = (x, z, c, aw, h = 2.6, w = 4.2, d = 3.6) => { cbx(P, w, h, d, c, x, .2, z); cbx(P, w + .15, .2, d + .15, '#5d6170', x, h + .2, z); cbx(G, w - .8, 1, .06, '#fff', x, .4, z + d / 2 + .02); for (let y = 2.2; y < h - .5; y += 1.1) cbx(G, w - 1, .5, .06, '#fff', x, y, z + d / 2 + .02); const n = Math.round(w / .62); for (let i = 0; i < n; i++) cbx(P, w / n, .12, .8, i % 2 ? '#fff' : aw, x - w / 2 + (i + .5) * w / n, 1.6, z + d / 2 + .4); };
   // sea, beach and an island with a real coastline
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), waterMat()); sea.rotation.x = -Math.PI / 2; sea.position.y = -1.35; sc.add(sea);
-  const beach = offsetPts(PL.coast, -2.2 * PL.inward, true), islets = [[66, 34, 6], [-68, -30, 5], [69, -40, 4]].map(([x, z, s]) => ({ x, z, s, p: smoothPts([0, 1, 2, 3, 4, 5, 6].map(i => { const a = i / 7 * 6.283, q = s * (.75 + h1(i + x) * .5); return [x + Math.cos(a) * q * 1.3, z + Math.sin(a) * q]; }), 40, true) }));
+  const beach = offsetPts(PL.coast, -2.2 * PL.inward, true), islets = [[86, 44, 6], [-88, -40, 5], [90, -50, 4]].map(([x, z, s]) => ({ x, z, s, p: smoothPts([0, 1, 2, 3, 4, 5, 6].map(i => { const a = i / 7 * 6.283, q = s * (.75 + h1(i + x) * .5); return [x + Math.cos(a) * q * 1.3, z + Math.sin(a) * q]; }), 40, true) }));
   flat(GR, areaGeo(beach, .7), '#ecd9a6', -1.6); flat(GR, areaGeo(PL.coast, 1.1), '#7cc06a', -1.1); sea.material.uniforms.sd.value = coastTex(beach);
   islets.forEach(({ x, z, s, p }, i) => { flat(GR, areaGeo(offsetPts(p, 1 * Math.sign(-1), true), .6), '#ecd9a6', -1.7); flat(GR, areaGeo(p, .8), '#7cc06a', -1.4); for (let q = 0; q < 7; q++) treeP(x + (h1(q + i * 9) - .5) * s * 1.5, z + (h1(q * 3 + i) - .5) * s * 1.1, .6 + h1(q) * .5); });
-  [[66, 32]].forEach(([x, z]) => { for (let i = 0; i < 5; i++) cbx(P, 1.7 - i * .18, 1.5, 1.7 - i * .18, i % 2 ? '#d94f3a' : '#ffffff', x, -.6 + i * 1.5, z, 0); cbx(GL, .8, .8, .8, '#ffd9a0', x, 6.9, z); cbx(P, 1.3, .3, 1.3, '#3a3f4f', x, 7.7, z); });   // lighthouse
+  [[86, 42]].forEach(([x, z]) => { for (let i = 0; i < 5; i++) cbx(P, 1.7 - i * .18, 1.5, 1.7 - i * .18, i % 2 ? '#d94f3a' : '#ffffff', x, -.6 + i * 1.5, z, 0); cbx(GL, .8, .8, .8, '#ffd9a0', x, 6.9, z); cbx(P, 1.3, .3, 1.3, '#3a3f4f', x, 7.7, z); });   // lighthouse
   // district ground, river, then sidewalks and asphalt on top: crossings merge by themselves
   const slabs = {}, edges = {}, GC = { main: '#e2d8c3', docks: '#b9b3a8', center: '#d5d8de', tech: '#c9d6df', maple: '#7cc06a', campus: '#86c974' };
   DKEYS.forEach(k => flat(GR, areaGeo(PL.polys[k]), GC[k], .03));
@@ -6972,9 +7504,11 @@ function buildCity() {
   }));
   PL.trees.forEach(([x, z, s]) => treeP(x, z, s));
   // the harbor: a pier, a crane and a ship being unloaded
+  const har = P.length;
   cbx(P, 7, 1, 13, '#b9b3a8', -36, -.85, -36.5); [[-34.6, -40], [-34.6, -37.6], [-34.6, -35.2]].forEach(([x, z], i) => { cbx(P, 1.3, 1.1, 2.1, ['#d9533b', '#2f7de1', '#2a9d63'][i], x, .15, z); if (i < 2) cbx(P, 1.3, 1.1, 2.1, ['#e6b422', '#d9533b'][i], x, 1.28, z + .2); });
   cbx(P, .5, 8, .5, '#e6a322', -37.6, .1, -38); cbx(P, 11, .5, .5, '#e6a322', -39.4, 8, -38); cbx(P, .1, 3.6, .1, '#2b2b33', -43, 4.4, -38); cbx(P, .9, .8, 1.3, '#2f7de1', -43, 3.6, -38);
   cbx(P, 3.4, 1.9, 11, '#a8341f', -43.2, -1.6, -39, 0); cbx(P, 3.5, .25, 11.1, '#ffffff', -43.2, .3, -39, 0); cbx(P, 2.6, 2, 2, '#ffffff', -43.2, .5, -43, 0); [0, 1, 2].forEach(i => cbx(P, 2.4, 1, 1.6, ['#e6b422', '#2a9d63', '#2f7de1'][i], -43.2, .5, -40 + i * 2));
+  for (let i = har; i < P.length; i++) { P[i].x -= 10.8; P[i].z -= 10; }
   // the places you can visit
   const x = 0, z = 0; put(PL.place.cafe, l => { pad(l, '#e2d8c3'); shop(0, -.8, '#7a4b35', '#e6a322', 3); cbx(P, .9, .8, .9, '#fff', 0, 3.5, -.8); cbx(P, .5, .3, .2, '#fff', .65, 3.75, -.8); [-1.2, 1.2].forEach(q => { cbx(P, .1, 1.3, .1, '#5d6170', q, .2, 2.4); cbx(P, 1.4, .15, 1.2, '#d94f3a', q, 1.5, 2.4); }); });
   put(PL.place.market, l => { pad(l, '#e2d8c3'); cbx(P, 6, 3, 5, '#d9b98a', x, .2, z); for (let i = 0; i < 5; i++) cbx(P, 6.4, .4, 5.4 - i * 1.05, i % 2 ? '#2a9d63' : '#35b273', x, 3.2 + i * .38, z); cbx(G, 4.6, 1.4, .06, '#fff', x, .7, z + 2.52); });
@@ -6997,23 +7531,23 @@ function buildCity() {
   const cone = new THREE.InstancedMesh(new THREE.CylinderGeometry(.12, 1.25, 2.4, 14, 1, true), beamMat('gl_FragColor=vec4(c*k*pow(max(v.y,0.),1.6)*.5,1.);'), cones.length); cones.forEach((m, i) => cone.setMatrixAt(i, m)); cone.frustumCulled = false; sc.add(cone);
   const pool = new THREE.InstancedMesh(new THREE.PlaneGeometry(5, 5).rotateX(-Math.PI / 2), beamMat('float d=length(v-.5)*2.;gl_FragColor=vec4(c*k*pow(max(0.,1.-d),2.)*.55,1.);'), cones.length); cones.forEach((m, i) => { m.elements[13] = .2; pool.setMatrixAt(i, m); }); pool.frustumCulled = false; sc.add(pool);
   // shafts of sunlight between the clouds
-  const shaft = new THREE.InstancedMesh(new THREE.PlaneGeometry(9, 62), beamMat('float e=sin(v.x*3.1416);float s=.55+.45*sin(w.x*.35+uT*.12)*sin(w.z*.21-uT*.09);gl_FragColor=vec4(c*k*e*e*s*smoothstep(0.,.25,v.y)*(1.-v.y*.7),1.);'), 9); for (let i = 0; i < 9; i++) shaft.setMatrixAt(i, new THREE.Matrix4().makeRotationZ(-.52).setPosition(-46 + i * 13 + r(-3, 3), 24, r(-24, 22))); shaft.frustumCulled = false; sc.add(shaft);
+  const shaft = new THREE.InstancedMesh(new THREE.PlaneGeometry(11, 80), beamMat('float e=sin(v.x*3.1416);float s=.55+.45*sin(w.x*.35+uT*.12)*sin(w.z*.21-uT*.09);gl_FragColor=vec4(c*k*e*e*s*smoothstep(0.,.25,v.y)*(1.-v.y*.7),1.);'), 9); for (let i = 0; i < 9; i++) shaft.setMatrixAt(i, new THREE.Matrix4().makeRotationZ(-.52).setPosition(-60 + i * 17 + r(-3, 3), 30, r(-32, 28))); shaft.frustumCulled = false; sc.add(shaft);
   // puddles on the roads: they only show up when it rains
   const pud = [new THREE.Mesh(cmesh(PL.roads.map(R => ({ g: ribbonGeo(R.pts, R.hw, R.closed), w: 1, h: 1, d: 1, c: '#fff', x: 0, y: .16, z: 0, k: 0 })), body, false).geometry, C3w)]; pud[0].renderOrder = 1; sc.add(pud[0]);
   // each district wears the color of whoever leads it: a tint on the ground and a line around it
   DKEYS.forEach(k => { const M = o => new THREE.MeshBasicMaterial({ transparent: true, opacity: o, depthWrite: false, fog: false }), a = new THREE.Mesh(areaGeo(PL.polys[k]), M(.1)), b = new THREE.Mesh(ribbonGeo(PL.polys[k], .3, true), M(.7)); a.position.y = .19; b.position.y = .21; a.renderOrder = 2; b.renderOrder = 3; sc.add(a, b); slabs[k] = a; edges[k] = b; });
-  const trees = makeTrees(TR, low); sc.add(...trees); const crowd = makeCrowd(low ? 90 : 420, rng, pathTex(PL.roads)); sc.add(crowd);
+  const trees = makeTrees(TR, low); sc.add(...trees); const crowd = makeCrowd(low ? 90 : 520, rng, pathTex(PL.roads)); sc.add(crowd);
   // traffic
   const cars = [], CR = [0, 2, 1, 2, 0, 1, 2, 4, 7, 0, 2, 1, 10, 13, 8, 6], wheel = new THREE.CylinderGeometry(.5, .5, 1, 12).rotateX(Math.PI / 2), beamM = new THREE.MeshBasicMaterial({ color: '#fff' });
   for (let i = 0; i < (low ? 9 : 24); i++) { const L = [], H = [], c = pk(['#e0573f', '#2f7de1', '#f2c94c', '#f4f1ea', '#3fbf8a', '#30323c']); cbx(L, 1.9, .42, .95, c, 0, .16, 0, 3); cbx(L, 1.05, .42, .84, '#22303f', -.1, .55, 0, 3); cbx(L, .92, .1, .86, c, -.1, .95, 0, 3); [[-.58, .42], [.58, .42], [-.58, -.42], [.58, -.42]].forEach(([a, b]) => L.push({ g: wheel, w: .36, h: .36, d: .16, c: '#17181d', x: a, y: .18, z: b, k: 0 }));
     [-.3, .3].forEach(z => { cbx(H, .06, .12, .2, '#fff1cf', .95, .36, z); cbx(H, .06, .1, .2, '#ff2a1a', -.95, .38, z); }); const m = cmesh(L, carM, false); m.add(cmesh(H, beamM, false)); const R = PL.roads[CR[i % CR.length]], dir = i % 2 ? 1 : -1; m.scale.setScalar(.88); sc.add(m); cars.push({ m, R, dir, p: rng() * (R.pts.length - 4) + 2, sp: r(3, 5) / .8 }); }
   // clouds around the island, boats, rain and snow
   const clouds = [], cm = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, transparent: true, opacity: .8 }), puff = new THREE.IcosahedronGeometry(1, 2);
-  for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(mergeGeo([0, 1, 2, 3, 4].map(q => ({ g: puff, m: mt((q - 2) * 2.1, h1(i * 7 + q) * .9, (h1(i + q * 3) - .5) * 2, 1.7 + h1(q + i * 5) * 1.3, 1.1 + h1(q * 2 + i) * .8, 1.8) }))), cm); m.position.set(r(-75, 75), r(2, 5), pk([-1, 1]) * r(48, 66)); sc.add(m); clouds.push(m); }
+  for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(mergeGeo([0, 1, 2, 3, 4].map(q => ({ g: puff, m: mt((q - 2) * 2.1, h1(i * 7 + q) * .9, (h1(i + q * 3) - .5) * 2, 1.7 + h1(q + i * 5) * 1.3, 1.1 + h1(q * 2 + i) * .8, 1.8) }))), cm); m.position.set(r(-95, 95), r(2, 5), pk([-1, 1]) * r(62, 82)); sc.add(m); clouds.push(m); }
   const boats = []; for (let i = 0; i < 3; i++) { const L = []; cbx(L, 3.4, .7, 1.2, '#f4f1ea', 0, 0, 0, 0); cbx(L, 3.5, .18, 1.3, pk(['#d9533b', '#2f7de1', '#2a9d63']), 0, .5, 0, 0); cbx(L, 1.1, .7, .8, '#ffffff', -.4, .7, 0, 0); cbx(L, .08, 2, .08, '#6d4a30', .8, .7, 0, 0); const m = cmesh(L, body, false); sc.add(m); boats.push({ m, a: i * 2.1, r: 1 + i * .08 }); }
-  const rain = makeFall(false, low ? 500 : 2600), snow = makeFall(true, low ? 400 : 2200); sc.add(rain, snow);
+  const rain = makeFall(false, low ? 500 : 2600, [140, 34, 98]), snow = makeFall(true, low ? 400 : 2200, [140, 34, 98]); sc.add(rain, snow);
   const hs = new THREE.HemisphereLight('#cfe6ff', '#8a7a62', .55), sn = new THREE.DirectionalLight('#fff0d2', 2.1);
-  sn.castShadow = !low; sn.shadow.mapSize.set(2048, 2048); Object.assign(sn.shadow.camera, { left: -64, right: 64, top: 50, bottom: -50, near: 1, far: 200 }); sn.shadow.bias = -.0006; sn.shadow.normalBias = .05; sn.shadow.radius = 2; sc.add(hs, sn, sn.target);
+  sn.castShadow = !low; sn.shadow.mapSize.set(2048, 2048); Object.assign(sn.shadow.camera, { left: -82, right: 82, top: 64, bottom: -64, near: 1, far: 240 }); sn.shadow.bias = -.0006; sn.shadow.normalBias = .05; sn.shadow.radius = 2; sc.add(hs, sn, sn.target);
   sc.background = new THREE.Color('#4aa3d8'); sc.fog = new THREE.Fog('#4aa3d8', 130, 420); glass.envMap = carM.envMap = skyEnv();   // only glass and cars reflect the sky: on every surface it would double the cost of the frame
   C3 = { GAB, PL, river, edges, far: 1, sc, cam: new THREE.PerspectiveCamera(32, 1, 1, 700), slabs, glass, body, gr, bulbs, beamM, cone, pool, shaft, pud, cars, boats, clouds, cm, rain, snow, carM, hs, sn, sea, home: new THREE.Group(), office: -1, n: 0 };
   sc.add(C3.home);
@@ -7070,12 +7604,12 @@ function cityFrame(dt, now) {
   if (cityDirty) { paintCity(); renderPins(); }
   const t = now / 1000, go = paused ? 0 : dt * Math.min(3, .5 + speed * .5);
   C3.cars.forEach((c, i) => driveCar(c, i, go));
-  C3.clouds.forEach((c, i) => { c.position.x += dt * (.4 + WX.wind + i * .06); if (c.position.x > 95) c.position.x = -95; });
-  C3.boats.forEach((b, i) => { b.a += go * .02 * (i % 2 ? 1 : -1); b.m.position.set(Math.cos(b.a) * 76 * b.r, -1.3 + Math.sin(t * 1.3 + i) * .08, Math.sin(b.a) * 54 * b.r); b.m.rotation.set(Math.sin(t + i) * .04, -b.a + (i % 2 ? -1 : 1) * Math.PI / 2, 0); });
+  C3.clouds.forEach((c, i) => { c.position.x += dt * (.4 + WX.wind + i * .06); if (c.position.x > 120) c.position.x = -120; });
+  C3.boats.forEach((b, i) => { b.a += go * .02 * (i % 2 ? 1 : -1); b.m.position.set(Math.cos(b.a) * 96 * b.r, -1.3 + Math.sin(t * 1.3 + i) * .08, Math.sin(b.a) * 68 * b.r); b.m.rotation.set(Math.sin(t + i) * .04, -b.a + (i % 2 ? -1 : 1) * Math.PI / 2, 0); });
   // one set of numbers drives every material: time of day, weather and season
   const d = clamp((S.min - 540) / 540, 0, 1), ev = sstep(.62, 1, d), cl = WX.cloud, U = CU, night = clamp(ev * 1.05 + cl * .12, 0, 1);
   U.uT.value += go; U.uSnow.value = WX.pack; U.uWet.value = WX.wet; U.uCloud.value = cl; U.uRain.value = WX.rain; U.uAut.value = WX.aut; U.uSpr.value = WX.spr; U.uLeaf.value = WX.leaf; U.uWind.value = WX.wind; U.uNight.value = night;
-  C3.sn.position.set(-44 + d * 88, 66 - Math.abs(d - .45) * 62, 40); C3.sn.color.copy(CA.sunD).lerp(CA.sunE, ev * .85).lerp(CA.sunG, cl * .6); C3.sn.intensity = 1.55 * (1 - ev * .62) * (1 - cl * .72); C3.hs.intensity = .72 * (1 - ev * .55) + cl * .2;
+  C3.sn.position.set(-44 + d * 88, 76 - Math.abs(d - .45) * 66, 46); C3.sn.color.copy(CA.sunD).lerp(CA.sunE, ev * .85).lerp(CA.sunG, cl * .6); C3.sn.intensity = 1.55 * (1 - ev * .62) * (1 - cl * .72); C3.hs.intensity = .72 * (1 - ev * .55) + cl * .2;
   const env = .42 * (1 - ev * .72) * (1 - cl * .2); C3.glass.envMapIntensity = env * 2.1; C3.carM.envMapIntensity = env * 1.8;
   CT.copy(CA.day).lerp(CA.gray, cl * .85).lerp(CA.dusk, ev * (1 - cl) * .55).multiplyScalar(1 - ev * .45); C3.sc.background.copy(CT); C3.sc.fog.color.copy(CT); C3.sc.fog.near = Math.max(130, cc.dist * 1.15) - WX.rain * 50 - WX.snow * 60; C3.sc.fog.far = Math.max(420, cc.dist * 2.4) - (WX.rain + WX.snow) * 160;
   const wu = C3.sea.material.uniforms, pu = C3.pud[0].material.uniforms; [wu, pu].forEach(u => { u.sky.value.copy(CT); u.sun.value.copy(C3.sn.position).normalize(); u.sc.value.copy(C3.sn.color).multiplyScalar(2.4); }); wu.deep.value.copy(CA.deepD).lerp(CA.deepG, cl * .8).lerp(CA.deepN, ev * .75);
@@ -7083,7 +7617,7 @@ function cityFrame(dt, now) {
   C3.shaft.material.uniforms.k.value = .045 * Math.sin(Math.min(1, cl * 1.5) * Math.PI) * (1 - ev * .5) + ev * .035 * (1 - cl); C3.shaft.material.uniforms.c.value.copy(C3.sn.color); C3.shaft.visible = GQ.lv < 3 && C3.shaft.material.uniforms.k.value > .01;
   C3.cm.opacity = .35 + cl * .55; C3.cm.color.setScalar(1 - cl * .4 - ev * .3); C3.pud.forEach(p => p.visible = WX.wet > .03);
   [['rain', WX.rain], ['snow', WX.snow]].forEach(([k, v]) => { C3[k].visible = v > .03; C3[k].material.uniforms.k.value = Math.min(1, v * 1.4) * (1 - ev * .35); C3[k].material.uniforms.s.value = 3.2 * (innerHeight / 720); });
-  if (keys.size) { const m = cc.dist * .6 * dt, on = (...q) => q.some(k => keys.has(k)) ? 1 : 0; cc.x = clamp(cc.x + (on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft')) * m, -52, 52); cc.z = clamp(cc.z + (on('KeyS', 'ArrowDown') - on('KeyW', 'ArrowUp')) * m, -34, 34); }
+  if (keys.size) { const m = cc.dist * .6 * dt, on = (...q) => q.some(k => keys.has(k)) ? 1 : 0; cc.x = clamp(cc.x + (on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft')) * m, -68, 68); cc.z = clamp(cc.z + (on('KeyS', 'ArrowDown') - on('KeyW', 'ArrowUp')) * m, -45, 45); }
   if (cc.goal) { const k = 1 - Math.exp(-dt * 3.4); cc.goal.y = 0; ['x', 'y', 'z', 'dist', 'yaw', 'pitch'].forEach(p => { if (cc.goal[p] != null) cc[p] += (cc.goal[p] - cc[p]) * k; }); if (Math.abs(cc.goal.x - cc.x) + Math.abs(cc.goal.z - cc.z) + Math.abs(cc.goal.dist - cc.dist) < .05) cc.goal = null; }
   const cp = Math.cos(cc.pitch), cam3 = C3.cam; cam3.aspect = innerWidth / innerHeight; cam3.near = Math.max(1, cc.dist * .14); cam3.updateProjectionMatrix();
   cam3.position.set(cc.x + Math.sin(cc.yaw) * cp * cc.dist, cc.y + Math.sin(cc.pitch) * cc.dist, cc.z + Math.cos(cc.yaw) * cp * cc.dist); cam3.lookAt(cc.x, cc.y, cc.z);
@@ -7092,32 +7626,33 @@ function cityFrame(dt, now) {
   TINT.copy(T_ONE).lerp(T_WARM, ev * .5 + WX.aut * .35 * (1 - cl)).lerp(T_COLD, clamp(cl * .5 + WX.pack * .5, 0, 1) * (1 - ev * .5));
   drawPost(C3.sc, cam3, { lin: 1, th: 1.25, bloom: .42 + night * .3, tilt: .85, sat: 1.12 - cl * .16 + WX.aut * .05, con: 1.04, exp: .92 + cl * .14, vig: .3, tint: TINT });
   // from high up the map shows districts; closer, it shows streets
-  const far = cc.dist > CITY_FAR; if (far !== cityFar) { cityFar = far; cityEl.classList.toggle('far', far); if (far && citySel?.startsWith('ds:')) { citySel = null; renderCard(); } renderPins(); }
-  C3.far += ((far ? 1 : 0) - C3.far) * (1 - Math.exp(-dt * 6)); DKEYS.forEach(k => { const on = far && cityHov === k; C3.slabs[k].material.opacity = (storyOn() ? .07 : .02) + C3.far * (on ? .5 : .3); C3.edges[k].material.opacity = .3 + C3.far * .6; });
+  const far = cc.dist > CITY_FAR; if (far !== cityFar) { cityFar = far; cityEl.classList.toggle('far', far); if (far && citySel?.startsWith('ds:') && distOpen(citySel.slice(3))) { citySel = null; renderCard(); } renderPins(); }
+  C3.far += ((far ? 1 : 0) - C3.far) * (1 - Math.exp(-dt * 6)); DKEYS.forEach(k => { const on = far && cityHov === k; C3.slabs[k].material.opacity = !distOpen(k) ? .62 : (storyOn() ? .07 : .02) + C3.far * (on ? .5 : .3); C3.edges[k].material.opacity = .3 + C3.far * .6; });
   placePins(); drawMini();
   if ((cityT -= dt) <= 0) { cityT = .5; renderPins(); renderWx(); if (citySel && !ccard.matches(':hover')) renderCard(); }
 }
-const CITY_FAR = 74, SEC_C = { tech: '#58b8d8', center: '#7f93d8', docks: '#d98a5a', maple: '#6fc06a', main: '#f0b440', campus: '#d87fae' }, LC = new THREE.Color();
+const CITY_FAR = 92, SEC_C = { tech: '#58b8d8', center: '#7f93d8', docks: '#d98a5a', maple: '#6fc06a', main: '#f0b440', campus: '#d87fae' }, LC = new THREE.Color();
 let cityFar = true, cityHov = null;
 function leadColor(k) {   // game: yours is blue and Monolith's purple; simulator: one color per district
-  if (!storyOn()) return LC.copy(linC(SEC_C[k])); const d = S.city.d[k]; return LC.copy(NEU_C).lerp(d.you >= d.riv ? YOU_C : RIV_C, Math.min(1, Math.max(d.you, d.riv) / 45));
+  if (!distOpen(k)) return LC.copy(linC('#3b4358')); if (!storyOn()) return LC.copy(linC(SEC_C[k])); const d = S.city.d[k]; return LC.copy(NEU_C).lerp(d.you >= d.riv ? YOU_C : RIV_C, Math.min(1, Math.max(d.you, d.riv) / 45));
 }
 // what is going on in a district, as symbols: [icon, count, class]
 function sectorSigns(k) {
-  const st = storyOn(), L = [], n = mkActive().filter(c => (c.dist || homeDist()) === k).length;
+  if (!distOpen(k)) return [['🔒', 0, 'lk']]; const st = storyOn(), L = [], n = mkActive().filter(c => (c.dist || homeDist()) === k).length;
   if (st) S.city.ev.filter(e => e.dist === k).forEach(e => L.push([CITY_EV[e.k].ic, 0, 'ev'])); if (homeDist() === k) L.push([OFFICES[S.office].ic, 0, 'me']); if (n) L.push(['📣', n > 1 ? n : 0, 'ad']);
+  { const n = sites().filter(p => p.k === k && !isHome(p)).length; if (n) L.push(['🔑', n > 1 ? n : 0, 'me']); }
   if (st && k === 'tech') L.push(['🏢', 0, 'ri']); if (st && S.story.ch && S.city.focus === k) L.push(['⚔️', 0, 'ri']); if (st && S.city.d[k].you >= 50) L.push(['🏆', 0, 'me']); return L;
 }
 const signsHTML = k => sectorSigns(k).map(([i, n, c]) => `<em class="${c}">${i}${n ? `<b>${n}</b>` : ''}</em>`).join('');
-function flyTo(k) { const D = DIST[k], pt = innerHeight > innerWidth; sfx('open'); cc.goal = k ? { x: D.cx + (pt ? 0 : 2), z: D.cz + 1, dist: pt ? 58 : 46 } : overview(); citySel = k ? 'ds:' + k : null; renderCard(); renderPins(); }
-const overview = () => innerHeight > innerWidth ? { x: 0, z: 0, dist: 262, yaw: 0, pitch: 1.02 } : { x: -8, z: 0, dist: 140, yaw: 0, pitch: 1.02 };
+function flyTo(k) { const D = DIST[k], pt = innerHeight > innerWidth; sfx('open'); cc.goal = k ? { x: D.cx + (pt ? 0 : 2), z: D.cz + 1, dist: pt ? 70 : 56 } : overview(); citySel = k ? 'ds:' + k : null; renderCard(); renderPins(); }
+const overview = () => innerHeight > innerWidth ? { x: 0, z: 0, dist: 330, yaw: 0, pitch: 1.02 } : { x: -11, z: 0, dist: 180, yaw: 0, pitch: 1.02 };
 const homeMid = () => { const o = S.office, O = OFFICES[o], l = cityPlan().homes[o], k = HOME_K[o]; return { x: l.x, y: [0, 0, 0, 11, 19][o], z: l.z + l.d / 2 - .45 - (O.d / 2 + .3) * k, k, O }; };   // the middle of the office floor, on the map
 const FOVK = Math.tan(17 * Math.PI / 180) / Math.tan(16 * Math.PI / 180);
 // ---------- the small map in the corner, while you are close to the ground ----------
 const mini = document.getElementById('mini'); let miniH = '';
 function drawMini() {
   mini.hidden = cityFar; if (cityFar) return; const PL = C3.PL, pth = p => 'M' + p.map(([x, z]) => x.toFixed(1) + ' ' + z.toFixed(1)).join('L');
-  if (!mini.firstChild) { mini.innerHTML = `<div class="mm"><svg viewBox="-60 -42 120 84" aria-hidden="true"><path d="${pth(PL.coast)}Z" fill="#a8d694"/>${DKEYS.map(k => `<path data-k="${k}" d="${pth(PL.polys[k])}Z"/>`).join('')}<path d="${pth(PL.river)}" fill="none" stroke="#4aa3d8" stroke-width="4"/>${PL.roads.slice(0, 2).map(R => `<path d="${pth(R.pts)}" fill="none" stroke="#fff" stroke-width="1.6"/>`).join('')}<circle r="13"/></svg>${DKEYS.map(k => `<button type="button" data-k="${k}" aria-label="${DIST[k].n}" title="${DIST[k].n}" style="left:${(DIST[k].cx + 60) / 1.2}%;top:${(DIST[k].cz + 42) / .84}%"></button>`).join('')}</div><button type="button" class="btn sec" data-k="">🗺️ Whole city</button>`; miniH = ''; }
+  if (!mini.firstChild) { mini.innerHTML = `<div class="mm"><svg viewBox="-78 -55 156 110" aria-hidden="true"><path d="${pth(PL.coast)}Z" fill="#a8d694"/>${DKEYS.map(k => `<path data-k="${k}" d="${pth(PL.polys[k])}Z"/>`).join('')}<path d="${pth(PL.river)}" fill="none" stroke="#4aa3d8" stroke-width="4"/>${PL.roads.slice(0, 2).map(R => `<path d="${pth(R.pts)}" fill="none" stroke="#fff" stroke-width="1.6"/>`).join('')}<circle r="13"/></svg>${DKEYS.map(k => `<button type="button" data-k="${k}" aria-label="${DIST[k].n}" title="${DIST[k].n}" style="left:${(DIST[k].cx + 78) / 1.56}%;top:${(DIST[k].cz + 55) / 1.1}%"></button>`).join('')}</div><button type="button" class="btn sec" data-k="">🗺️ Whole city</button>`; miniH = ''; }
   const c = mini.querySelector('circle'); c.setAttribute('cx', cc.x.toFixed(1)); c.setAttribute('cy', cc.z.toFixed(1)); if (cityT > 0 && miniH) return;
   DKEYS.forEach(k => { mini.querySelector(`path[data-k=${k}]`).setAttribute('fill', '#' + leadColor(k).convertLinearToSRGB().getHexString()); const b = mini.querySelector(`button[data-k=${k}]`), h = signsHTML(k); if (b._h !== h) { b._h = h; b.innerHTML = h; } }); miniH = 1;
 }
@@ -7131,12 +7666,13 @@ const shareBar = d => `<span class="shr"><i class="y" style="width:${d.you}%"></
 const campCost = c => MKCH[c.ch].daily ? c.spent : c.paid;
 function pinList() {
   const L = [], st = storyOn(), n = S.netHist[S.netHist.length - 1] || 0, [hx, hz] = HOME_POS[S.office], hy = [4, 5.5, 6.5, 18, 28][S.office];
-  DKEYS.forEach(k => { const D = DIST[k], s = cityFar && signsHTML(k); L.push({ id: 'ds:' + k, c: 'ds', x: D.cx, y: .3, z: D.cz + (cityFar ? 0 : 11), h: `${s ? `<div class="sg">${s}</div>` : ''}<b>${D.n}</b>${st ? shareBar(S.city.d[k]) : ''}` }); });
+  DKEYS.forEach(k => { const D = DIST[k], s = cityFar && signsHTML(k); L.push({ id: 'ds:' + k, c: 'ds', x: D.cx, y: .3, z: D.cz + (cityFar ? 0 : 11), h: `${s ? `<div class="sg">${s}</div>` : ''}<b>${D.n}</b>${!distOpen(k) ? `<small>${openWord(DOPEN[k])}</small>` : st ? shareBar(S.city.d[k]) : ''}` }); });
   if (cityFar) return L;
-  if (st) Object.entries(PLACES).forEach(([k, p]) => L.push({ id: 'pl:' + k, c: 'pl' + (S.city.used[k] > S.day ? ' used' : ''), x: p.at[0], y: p.win ? 6.5 : 5, z: p.at[1], h: `<i class="pi" style="font-style:normal">${p.ic}</i><b>${p.n}</b>` }));
+  if (st) Object.entries(PLACES).filter(([, p]) => distOpen(p.dist) && chap() >= 1).forEach(([k, p]) => L.push({ id: 'pl:' + k, c: 'pl' + (S.city.used[k] > S.day ? ' used' : ''), x: p.at[0], y: p.win ? 6.5 : 5, z: p.at[1], h: `<i class="pi" style="font-style:normal">${p.ic}</i><b>${p.n}</b>` }));
   if (st) L.push({ id: 'riv', c: 'riv', x: MONO[0], y: 23, z: MONO[1], h: `<i class="pi" style="font-style:normal">🏢</i><div><b>Monolith</b><small>${rivCustomers().toLocaleString('en-US')} customers</small></div>` });
   const by = {}; mkActive().forEach(c => { const k = c.dist || homeDist(), i = by[k] = (by[k] || 0) + 1; L.push({ id: 'camp:' + c.id, c: 'camp', x: DIST[k].cx - 11 + i * 6, y: 5, z: DIST[k].cz + 3, h: `<i class="pi" style="font-style:normal">${MKCH[c.ch].n.split(' ')[0]}</i><div><b data-notr>${esc(c.name)}</b><small>${Math.round(c.leads)} leads · day ${c.age}/${c.days}</small></div>` }); });
   if (st) S.city.ev.forEach(e => { const E = CITY_EV[e.k], D = DIST[e.dist], l = e.until - S.day; L.push({ id: 'ev:' + e.k, c: 'ev', x: D.cx + e.x, y: 7, z: D.cz + e.z, h: `<i class="pi" style="font-style:normal">${E.ic}</i><div><b>${E.t}</b><small>${l > 1 ? `${l} days left` : 'Last day'}</small></div>` }); });
+  if (rentOpen()) L.push(...propPins());
   L.push({ id: 'hq', c: 'hq', x: hx, y: hy, z: hz, h: `<i class="pi" style="font-style:normal">${OFFICES[S.office].ic}</i><div><b data-notr>${esc(S.name)}</b><small><span>${S.staff.length === 1 ? '1 person' : S.staff.length + ' people'}</span> · ${S.customers.toLocaleString('en-US')} customers · <span style="color:var(--${n >= 0 ? 'good' : 'bad'})">${n >= 0 ? '+' : '−'}${money(Math.abs(n))}/day</span></small></div>` });
   return L;
 }
@@ -7157,11 +7693,13 @@ function cardHTML(id) {
   const [t, k] = id.split(':'), row = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`;
   if (t === 'hq') {
     const at = f => actors.filter(a => !a.gone && !a.emp.visitor && f(a)).length, work = at(a => a.task === 'desk'), n = S.netHist[S.netHist.length - 1] || 0;
-    return `<h3>${OFFICES[S.office].ic} <span data-notr>${esc(S.name)}</span></h3><p class="note">${OFFICES[S.office].n} · ${DIST[homeDist()].n}</p><div class="clist">${row('Working right now', `${work} / ${S.staff.length}`)}${row('Team morale', Math.round(avgMorale()) + '%')}${row('Next release', Math.round(Math.min(1, S.devProg / verCost()) * 100) + '%')}${row('Product quality', Math.round(S.quality) + '/100')}${row('Customer satisfaction', pct(S.sat))}${row('Leads waiting', Math.round(S.pipeline))}${row('Net result yesterday', (n < 0 ? '−' : '+') + money(Math.abs(n)))}</div><button class="btn" data-c="in">🚪 Go inside</button>${canMove() ? '<button class="btn sec" data-c="win" data-k="build">🏢 You can move to a bigger office</button>' : ''}`;
+    return `<h3>${OFFICES[S.office].ic} <span data-notr>${esc(S.name)}</span></h3><p class="note">${OFFICES[S.office].n} · ${DIST[homeDist()].n}</p><div class="clist">${row('Working right now', `${work} / ${S.staff.length}`)}${row('Team morale', Math.round(avgMorale()) + '%')}${row('Next release', Math.round(Math.min(1, S.devProg / verCost()) * 100) + '%')}${row('Product quality', Math.round(S.quality) + '/100')}${row('Customer satisfaction', pct(S.sat))}${row('Leads waiting', Math.round(S.pipeline))}${row('Net result yesterday', (n < 0 ? '−' : '+') + money(Math.abs(n)))}</div><button class="btn" data-c="in">🚪 Go inside</button>${(() => { const p = buyOpen() && town() && hqProp(S.office); if (!p) return ''; return p.o === 'own' ? propCard(p).replace(/^<h3>.*?<\/h3><p class="note">.*?<\/p>/, '') : `<button class="btn sec" data-pr="buy" data-i="${p.i}">🏦 Buy this building</button>`; })()}${canMove() ? '<button class="btn sec" data-c="win" data-k="build">🏢 You can move to a bigger office</button>' : ''}`;
   }
+  if (t === 'pr') { const p = town()?.p[+k]; return p ? propCard(p) : ''; }
   if (t === 'riv') return `<h3>🏢 Monolith</h3><p>Vera Stone’s company. Bigger, richer and very purple.</p><div class="clist">${row('Customers', rivCustomers().toLocaleString('en-US'))}${row('Districts it leads', DKEYS.filter(d => S.city.d[d].riv > S.city.d[d].you).length + ' / 6')}${row('Pushing hard in', S.story.ch ? DIST[S.city.focus].n : '—')}</div><p class="note">Campaigns and city events in a district take its fans away.</p>`;
+  if (t === 'ds' && !distOpen(k)) return `<h3>🔒 <span>${DIST[k].n}</span></h3><p>${DIST[k].d}</p><p class="note">${openWord(DOPEN[k])}</p>`;
   if (t === 'ds') { const D = DIST[k], d = storyOn() && S.city.d[k], cs = mkActive().filter(c => (c.dist || homeDist()) === k);
-    return `<h3>${D.n}</h3><p>${D.d}</p>${d ? `${shareBar(d)}<div class="clist">${row('Support for you', Math.round(d.you) + '%')}${row('Support for Monolith', Math.round(d.riv) + '%')}${row('Undecided', Math.max(0, 100 - Math.round(d.you) - Math.round(d.riv)) + '%')}</div><p class="note">${d.you >= 50 ? 'This district is yours: +4% leads.' : 'Reach 50% to win it: +4% leads.'}</p>` : ''}<div class="clist">${cs.map(c => row(`<span data-notr>${esc(c.name)}</span>`, Math.round(c.leads) + ' leads')).join('')}</div><button class="btn" data-c="camp" data-k="${k}">📣 New campaign here</button>`; }
+    return `<h3>${D.n}</h3><p>${D.d}</p>${d ? `${shareBar(d)}<div class="clist">${row('Support for you', Math.round(d.you) + '%')}${row('Support for Monolith', Math.round(d.riv) + '%')}${row('Undecided', Math.max(0, 100 - Math.round(d.you) - Math.round(d.riv)) + '%')}</div><p class="note">${d.you >= 50 ? 'This district is yours: +4% leads.' : 'Reach 50% to win it: +4% leads.'}</p>` : ''}<div class="clist">${cs.map(c => row(`<span data-notr>${esc(c.name)}</span>`, Math.round(c.leads) + ' leads')).join('')}</div><button class="btn" data-c="camp" data-k="${k}">📣 New campaign here</button>${rentOpen() && S.world ? `<div class="clist">${row('Average price today', (S.world.px[k] >= 1 ? '+' : '−') + Math.abs(Math.round((S.world.px[k] - 1) * 100)) + '%')}${row('Buildings nobody has seen', S.world.p.filter(p => p.k === k && !p.seen && !p.o).length)}</div>` : ''}`; }
   if (t === 'pl') { const p = PLACES[k], w = (S.city.used[k] || 0) - S.day, c = p.cost ? p.cost() : 0;
     return `<h3>${p.ic} ${p.n}</h3><p>${p.d}</p>${w > 0 ? `<p class="note">You were here recently. Come back in ${w} day${w > 1 ? 's' : ''}.</p>` : `<button class="btn" data-c="go" data-k="${k}"${c > S.cash ? ' disabled' : ''}>${p.b}${c ? ` (${money(c)})` : ''}</button>`}`; }
   if (t === 'camp') { const c = mkActive().find(x => x.id === k); if (!c) return ''; const s = campCost(c);
@@ -7170,7 +7708,7 @@ function cardHTML(id) {
 }
 function renderCard() { const h = citySel && cardHTML(citySel); ccard.hidden = !h; if (!h) { citySel = null; return; } const x = `<button class="cx" data-c="x" aria-label="Close">✕</button>${h}`; if (ccard._h !== x) { ccard._h = x; ccard.innerHTML = x; } }
 function pickPin(id) {
-  const p = cityPins.find(q => q.id === id); if (!p) return; sfx('pop');
+  const p = cityPins.find(q => q.id === id); if (!p) return; sfx('pop'); if (id.startsWith('ds:') && !distOpen(id.slice(3))) { citySel = id; renderCard(); renderPins(); return; }
   if (id.startsWith('ev:')) return openCityEv(S.city.ev.find(e => e.k === id.slice(3)));
   if (id.startsWith('ds:') && cityFar) return flyTo(id.slice(3)); citySel = id; renderCard(); renderPins();
 }
@@ -7194,12 +7732,12 @@ function toggleCity(on = !cityOn) {
 }
 { // drag to move, right-drag to rotate, wheel or pinch to zoom
   const pt = new Map(); let d = null;
-  const pan = (dx, dy) => { const k = 2 * cc.dist * Math.tan(16 * Math.PI / 180) / innerHeight, c = Math.cos(cc.yaw), s = Math.sin(cc.yaw), y = dy / Math.sin(cc.pitch); cc.x = clamp(cc.x - (c * dx + s * y) * k, -52, 52); cc.z = clamp(cc.z - (-s * dx + c * y) * k, -34, 34); };
+  const pan = (dx, dy) => { const k = 2 * cc.dist * Math.tan(16 * Math.PI / 180) / innerHeight, c = Math.cos(cc.yaw), s = Math.sin(cc.yaw), y = dy / Math.sin(cc.pitch); cc.x = clamp(cc.x - (c * dx + s * y) * k, -68, 68); cc.z = clamp(cc.z - (-s * dx + c * y) * k, -45, 45); };
   cityEl.addEventListener('contextmenu', e => e.preventDefault());
   cityEl.addEventListener('pointerdown', e => { pt.set(e.pointerId, [e.clientX, e.clientY]); cc.goal = null; closeMenus(); d ||= { x: e.clientX, y: e.clientY, moved: false, pin: e.target.closest('.pin')?.dataset.pin, rot: e.button === 2 || e.shiftKey }; });
   addEventListener('pointermove', e => {
     const p = pt.get(e.pointerId); if (!p || !d) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
-    if (pt.size === 2) { const o = [...pt.entries()].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); cc.dist = clamp(cc.dist * a / Math.max(1, b), 16, 270); d.moved = true; }
+    if (pt.size === 2) { const o = [...pt.entries()].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); cc.dist = clamp(cc.dist * a / Math.max(1, b), 16, 340); d.moved = true; }
     pt.set(e.pointerId, [e.clientX, e.clientY]);
     if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) { d.moved = true; cityEl.classList.add('drag'); }
     if (d.moved) { if (d.rot) { cc.yaw -= dx * .005; cc.pitch = clamp(cc.pitch + dy * .004, .5, 1.5); } else pan(dx / pt.size, dy / pt.size); }
@@ -7208,7 +7746,7 @@ function toggleCity(on = !cityOn) {
   const up = e => { if (!pt.delete(e.pointerId) || pt.size) return; const q = d; d = null; cityEl.classList.remove('drag'); if (e.type === 'pointerup' && q && !q.moved) { const k = cityFar && !q.pin && C3 && C3.PL.distOf(...groundAt(e.clientX, e.clientY)); if (q.pin) pickPin(q.pin); else if (k) flyTo(k); else { citySel = null; renderCard(); renderPins(); } } };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   cityEl.addEventListener('click', e => { if (e.detail === 0) { const p = e.target.closest('.pin'); if (p) pickPin(p.dataset.pin); } });   // keyboard
-  cityEl.addEventListener('wheel', e => { e.preventDefault(); cc.goal = null; const m = homeMid(), n = cc.dist * (1 + clamp(e.deltaY, -120, 120) * .0012); if (n < Math.max(16, 60 * m.k) && Math.hypot(cc.x - m.x, cc.z - m.z) < 9) return toggleCity(false); cc.dist = clamp(n, 16, 270); if (cc.dist > 40) cc.y *= .8; }, { passive: false });
+  cityEl.addEventListener('wheel', e => { e.preventDefault(); cc.goal = null; const m = homeMid(), n = cc.dist * (1 + clamp(e.deltaY, -120, 120) * .0012); if (n < Math.max(16, 60 * m.k) && Math.hypot(cc.x - m.x, cc.z - m.z) < 9) return toggleCity(false); cc.dist = clamp(n, 16, 340); if (cc.dist > 40) cc.y *= .8; }, { passive: false });
 }
 document.getElementById('cityBtn').onclick = () => toggleCity();
 
