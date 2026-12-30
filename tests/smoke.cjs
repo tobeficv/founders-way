@@ -84,7 +84,16 @@ const path = require('path');
       S.customers = 100; S.pa = fp; S.pc = 100; S.price = fp * 1.1; raiseDlg(); modalQ[0].buttons[0].f(); modalQ = []; const notice = k === 'founder' ? !!S.pn && S.customers === 100 : !S.pn && S.pa > fp;
       const old = JSON.parse(JSON.stringify(S)); delete old.pa; delete old.pc; old.price = fp * 9; old.customers = 100; S = migrate(old); const fixed = mrr() <= fairPrice() * 126; return still && one && safe && curve && hurts && notice && fixed; });
     modalQ = []; document.getElementById('modal').hidden = true;
-    return { pricing, floors, explores, props, stages, tasks, next, docTells, lotsOk, weather, options, places, chapter, ending, founderUntouched, map };
+    // Errands: people come back, each job can be done, and it gives the help you did not choose. Missing the deadline costs nothing.
+    const errands = Object.keys(ERRANDS).every(v => ['a', 'b'].every(c => { game('', c === 'a' ? 'casual' : 'founder'); if (S.story) S.story.ch = 1; S.stage = 1; S.customers = 40; S.quality = 50; S.sat = .5; S.streak = 0; S.staff.forEach(e => e.morale = 50); S.day = 20;
+      const s = spots().find(q => q.t === 'folk'); spots().forEach(q => { if (q !== s && q.t === 'folk') q.v = '-'; }); s.v = v; s.o = 5; s.c = c; modalQ = []; errandDay(); if (!modalQ.length) return false; modalQ[0].buttons[0].f(); modalQ = [];
+      if (!errOn() || !errandHTML()) return false; errandTick(); if (s.e.st !== 'on') return false; const cash = S.cash, n = s.e.n; s.e.n = ERRANDS[v].cur(); errandTick(); const ok = s.e.st === 'ok' && (c === 'b' || !!S.world.pk[FOLK[v].b[2]]);
+      s.e = { st: 'on', b: 0, n: 1e9, d: S.day - 1 }; errandTick(); return ok && s.e.st === 'no' && S.cash >= cash; }));
+    // Chapter goals pay once, and old saves are not paid again. Suggested furniture fits, respects the desk limit and cannot be resold for a profit.
+    const paysOnce = (() => { game('', 'student'); S.story ||= { ch: 0, end: null }; goalCheck(); const c0 = S.cash, v = goalPay().v; S.version = 1; goalCheck(); goalCheck(); const once = S.cash === c0 + v; delete S.story.pay; S.day = 9; const c1 = S.cash; goalCheck(); return once && S.cash === c1; })();
+    const furnished = [1, 2, 3, 4].every(o => Object.keys(FKIND).every(k => { game('', 'casual'); S.unlocked = Object.fromEntries(Object.keys(FEATS).map(q => [q, 1])); S.office = o; S.cash = 5e6; S.furn = []; rebuildSolid(); const c0 = S.cash; addFloor(k); kitDlg(k); const n = S.furn.filter(f => f.fl === 1).length, m = floorKit(k).length; dropFloor(); return n >= 4 && deskCount() <= deskCap() && S.cash < c0; }));
+    modalQ = []; document.getElementById('modal').hidden = true;
+    return { errands, paysOnce, furnished, pricing, floors, explores, props, stages, tasks, next, docTells, lotsOk, weather, options, places, chapter, ending, founderUntouched, map };
   });
 
   await browser.close();

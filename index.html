@@ -106,8 +106,6 @@
   #goals{left:max(16px,env(safe-area-inset-left,0px));top:calc(var(--tbh,80px) + 8px)}
   #feed{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .row small.job{display:block;font-weight:700;opacity:.9}.row small.job .rl{font-weight:800}
-  .quest[data-q]{cursor:pointer}.quest.tipopen{border-color:var(--sky)}
-  .qtip{margin-top:7px;padding:7px 8px;border-radius:9px;background:var(--paper2);font-size:12px;line-height:1.4;cursor:default}.qtip p{margin:0 0 5px}.qtip .btn{width:100%;margin-top:2px;padding:5px 8px;font-size:12px}
   .stat .flow{display:block;font:800 10.5px/1.1 var(--fb);letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;margin-top:1px;border-radius:5px}.stat .flow:hover{background:rgba(0,0,0,.06)}
   .stat .flow em{font-style:normal}#flowIn,.fin{color:var(--good)}#flowOut,.fout{color:var(--bad)}
   .flowbar{height:8px;border-radius:5px;background:var(--bad);overflow:hidden;margin:2px 0 10px}.flowbar i{display:block;height:100%;background:var(--good)}
@@ -119,7 +117,7 @@
   .quest .rw{font:800 11px var(--fb);color:#8a6300;background:#fff3c9;border-radius:7px;padding:1px 6px;white-space:nowrap}
   .quest .bar{margin:5px 0 2px;height:6px}
   .quest .qv{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .quest .btn{width:100%;margin-top:5px;background:var(--good);box-shadow:inset 0 -2px 0 #1e7a4b;animation:pulse 1.2s ease-in-out infinite}
+  .quest .btn{width:100%;margin-top:5px}
   .quest.timed{border-color:#f3c48a;background:#fff7ec}
   .quest.timed .qv{color:#a35d00;font-weight:800}
   @keyframes pulse{50%{transform:scale(1.03)}}
@@ -133,7 +131,7 @@
   #dock{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:7px;
     background:var(--glass);border:1px solid #fff;border-radius:22px;box-shadow:0 10px 30px var(--shadow);backdrop-filter:blur(8px);z-index:30;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
   #dock .sep{width:1px;background:var(--line);margin:8px 3px;flex:none}
-  #dock button{position:relative;flex:none;width:66px;height:62px;border:0;border-radius:16px;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 11px var(--fb);color:var(--ink)}
+  #dock button{position:relative;flex:none;width:71px;height:62px;border:0;border-radius:16px;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 11px var(--fb);color:var(--ink)}
   #dock button span{font-size:24px;line-height:1;transition:transform .15s}
   #dock button:hover{background:#e3ecfa}
   #dock button:hover span{transform:translateY(-2px) scale(1.08)}
@@ -497,7 +495,7 @@
   /* ---------- story ---------- */
   .chap{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff);border-radius:12px;padding:8px 10px}
   .chap h4{margin:0 0 5px;font:800 15px/1.2 var(--fb);color:#6b4a00}.chap small{display:block;font:800 10px var(--fb);letter-spacing:.6px;text-transform:uppercase;color:#8a6300}
-  .cg{display:flex;gap:7px;font-size:12.5px;font-weight:700;padding:2px 0}.cg em{margin-left:auto;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.cg.ok{color:var(--good)}.cg::before{content:"";flex:none;width:12px;height:12px;margin-top:2px;border:2px solid #cdbb8a;border-radius:4px}.cg.ok::before{background:var(--good);border-color:var(--good)}
+  .cg{display:flex;gap:7px;font-size:12.5px;font-weight:700;padding:2px 0}.cg em{margin-left:auto;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.cg.ok{color:var(--good)}.cg em.rw{margin-left:0;font:800 11px/16px var(--fb);height:16px;color:#8a6300;background:#fff3c9;border-radius:7px;padding:0 5px}.cg::before{content:"";flex:none;width:12px;height:12px;margin-top:2px;border:2px solid #cdbb8a;border-radius:4px}.cg.ok::before{background:var(--good);border-color:var(--good)}
   .scene{display:flex;gap:14px;align-items:flex-end}.scene canvas{flex:none;width:112px;height:136px;border-radius:14px;background:linear-gradient(180deg,var(--fc,#cfe3fb),#fff)}.scene p{margin:0 0 8px;font-size:14.5px}.scene .who{font:700 15px var(--fd);margin:0 0 4px}
   @media (max-width:600px){#mini{width:128px;bottom:calc(88px + env(safe-area-inset-bottom,0px));left:10px;padding:5px}#mini em{padding:1px;font-size:10px}#mini>.btn{font-size:11px;padding:5px 2px}body:has(#ccard:not([hidden])) #mini{display:none}#city.far .pin.ds>span{font-size:11px;padding:4px 6px}.sg em{font-size:13px;padding:3px}#ccard{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:16px;right:16px;width:auto;max-height:42vh}.pin small{display:none}.pin>span{padding:4px 7px;font-size:11px}.shr{width:60px}.scene canvas{width:84px;height:102px}body.incity #goals .sb .quest{display:none}}
   @media (prefers-reduced-motion:reduce){.pin.ev>span::before,.sg em.ev{animation:none}}
@@ -561,7 +559,7 @@
   </div>
 </div>
 <div id="legend" hidden></div>
-<section id="goals" class="side"><header data-fold="goals"><b>🎯 Goals</b><small id="gcount"></small><span>▾</span></header><div class="sb" id="goalsb"></div></section>
+<section id="goals" class="side"><header data-fold="goals"><b>🎯 Goals</b><span>▾</span></header><div class="sb" id="goalsb"></div></section>
 <section id="feed" class="side"><header data-fold="feed"><b>📣 Buzz feed</b><small>what people say</small><span>▾</span></header><div class="sb" id="feedb"></div></section>
 <div id="toasts"></div>
 <aside id="mentor" hidden aria-live="polite"><div class="mav" aria-hidden="true">🧑‍🏫</div><div class="mbody"><div class="mname">Doc <small id="mstep"></small></div>
@@ -594,7 +592,7 @@
 </nav>
 <div id="splash" hidden><div class="sky"></div><div class="slogo"><div class="l1"></div><div class="l2"></div><p class="stag">From a garage to a headquarters downtown.</p><p class="spress">Click anywhere to start</p></div></div>
 <div id="title" hidden><div id="tfade"></div><div id="tcap"></div><div class="tpanel"><p class="tlogo">Founder's<br><span>Way</span></p><p class="ttag">From a garage to a headquarters downtown.</p>
-  <div class="tbtns" id="tbtns"></div><p class="tver">Prototype v22 · progress is saved in this browser</p></div><div id="tset" hidden><div class="box" id="tsetb"></div></div></div>
+  <div class="tbtns" id="tbtns"></div><p class="tver">Prototype v23 · progress is saved in this browser</p></div><div id="tset" hidden><div class="box" id="tsetb"></div></div></div>
 <div id="printMemo"></div>
 <div id="guide" hidden><div class="box" role="dialog" aria-modal="true" aria-label="How to play" id="guideb"></div></div>
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="mt"></h2><div id="mb"></div><div class="mbtns" id="mbtns"></div></div></div>
@@ -722,7 +720,6 @@ const money = n => {
 };
 const pct = v => Math.round(v * 100) + '%';
 const rint = x => Math.floor(x) + (Math.random() < x - Math.floor(x) ? 1 : 0);   // stochastic rounding
-const niceUp = v => { const p = Math.pow(10, Math.floor(Math.log10(Math.max(1, v)))) / 2; return Math.max(1, Math.ceil(v / p) * p); };
 const store = {
   get(k) { let v = null; try { v = localStorage.getItem(k); } catch { return null; } try { return JSON.parse(v); } catch { return v; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } },
@@ -821,7 +818,7 @@ function newProject(f, cfg, preset) {
     day: 1, min: 9 * 60, cash: cfg.cash, price: Math.round(INDUSTRIES[f.industry].ref * .6), customers: 0, pipeline: 0, buzz: 6,
     quality: 12, version: 0, devProg: 0, polish: 0, supportPts: 0, coverage: 1, sat: .6, equity: 100,
     office: 0, furn: [], fid: 1, style: { ...OFFICES[0].style }, netHist: [], streak: 0, campaigns: 0,
-    staff: [], candidates: [], log: [], hist: [], milestones: {}, offers: {}, once: {}, quests: [], qdone: 0, feed: [], challenge: null, monthStart: { mrr: 0 },
+    staff: [], candidates: [], log: [], hist: [], milestones: {}, offers: {}, once: {}, feed: [], challenge: null, monthStart: { mrr: 0 },
     tut: { i: 0, done: true }, tips: {}, seen: {}, unlocked: {},
     nextEvent: 4, debtDays: 0, last: null, won: false, over: false, nextId: 1, totalRev: 0, raised: 0, best: 0,
     loan: null, taxAcc: 0, taxPaid: 0, wseed: readCode(f.world),
@@ -831,7 +828,6 @@ function newProject(f, cfg, preset) {
   refreshCandidates();
   S.idea = buildIdea(f, cfg);
   S.price = +f.price > 0 ? Math.max(1, Math.round(+f.price)) : Math.max(1, Math.round(S.idea.truth.wtp * .6));
-  if (arcade()) S.quests = ['ship', 'role', 'cust'].map(makeQuest).filter(Boolean);
   track('new-game', 'New game: ' + preset);
   log(`🏁 <b>${esc(S.name)}</b> is born. It all starts in a garage.`);
   startProject(); storyBegin();
@@ -848,7 +844,7 @@ function migrate(p) {
   p.cfg.arcade ??= p.preset !== 'founder'; p.cfg.mentor ??= true; p.cfg.progressive ??= false; p.unlocked ||= {}; p.profile ||= 'player'; p.tut ||= { i: 0, done: true }; p.tips ||= {}; p.seen ||= {};
   if (p.furn && !p.seatKeys) { p.staff.forEach(e => { if (e.desk != null) e.desk *= 10; }); p.seatKeys = 1; }   // seats are now furniture id × 10 + seat
   p.meetings ||= []; p.teamBuf ||= { tw: 0, ps: 0 };
-  p.netHist ||= []; p.quests ||= []; p.feed ||= []; p.monthStart ||= { mrr: 0 }; p.qdone ||= 0; p.campaigns ||= 0; p.mk ||= []; p.mkDone ||= []; p.streak ||= 0;
+  p.netHist ||= []; delete p.quests; delete p.qdone; p.feed ||= []; p.monthStart ||= { mrr: 0 }; p.campaigns ||= 0; p.mk ||= []; p.mkDone ||= []; p.streak ||= 0;
   if (p.furn) return p;
   p.office = clamp((p.level || 1) - 1, 0, 2); p.style = { ...OFFICES[p.office].style }; p.furn = []; p.fid = 1;
   const kinds = [...Array(Math.max(2, p.staff.length)).fill('desk'), ...Object.keys(p.items || {}).filter(k => CAT[k]), ...Array(p.plants || 0).fill('plant')];
@@ -877,7 +873,6 @@ function startProject() {
   document.body.classList.remove('nogame');
   resize(); syncMenus();
   restoreWins();
-  if (!S.quests.length && arcade()) refillQuests();
   renderGoals(); renderFeed();
   focusOffice(true);
   dirty = true;
@@ -1075,7 +1070,7 @@ function endDay() {
   sfx('day');
   // new day
   S.day++; S.min = 9 * 60; nightT = 1.6; ovText = null;
-  ideaNewDay(); checkTrial(); meetingsNewDay(); cityNewDay(); if (rentOpen()) town(); propNewDay();
+  ideaNewDay(); checkTrial(); meetingsNewDay(); cityNewDay(); if (rentOpen()) town(); propNewDay(); errandDay();
   if (S.trial && !S.trial.done && S.price !== S.trial.lp) { act('price', S.price); S.trial.lp = S.price; }
   if (S.day % 2 === 0) refreshCandidates();
   investorCheck();
@@ -1249,50 +1244,6 @@ function randomEvent() {
 // =====================================================================
 // ENGAGEMENT: goals, challenges, tap bubbles, buzz feed, awards, VIP visits
 // =====================================================================
-const furnChoices = () => ['meet', 'copier', 'coffee', 'plant', 'server', 'booth', 'sofa', 'snacks', 'arcade', 'ping', 'board', 'shelf', 'lamp', 'rug'].filter(k => (CAT[k].lvl || 0) <= S.office && count(k) < (k === 'plant' ? 6 : 1) && !(CAT[k].cat === 'Work' && !hasFeat('work')));
-const QUESTS = {
-  cust:     { make: () => { const n = niceUp(Math.max(5, S.customers * 1.5 + 3)); return { target: n, label: `Reach ${n.toLocaleString('en-US')} customers` }; }, cur: () => S.customers },
-  mrr:      { ok: () => S.customers > 0, make: () => { const n = niceUp(Math.max(300, mrr() * 1.5)); return { target: n, label: `Reach ${money(n)} MRR`, fmt: 'money' }; }, cur: () => mrr() },
-  ship:     { make: () => ({ target: S.version + 1, label: `Launch ${I().ver(S.version + 1)}` }), cur: () => S.version },
-  quality:  { ok: () => S.quality < 85, make: () => { const n = Math.min(95, Math.round(S.quality + 12)); return { target: n, label: `Product quality ${n}+` }; }, cur: () => Math.round(S.quality) },
-  team:     { ok: () => deskCap() > S.staff.length, make: () => { const n = Math.min(deskCap(), S.staff.length + (S.staff.length > 4 ? 2 : 1)); return { target: n, label: `Grow the team to ${n} people` }; }, cur: () => S.staff.length },
-  role:     { ok: () => Object.keys(ROLES).some(r => !S.staff.some(e => e.role === r)), make: () => { const r = pick(Object.keys(ROLES).filter(r => !S.staff.some(e => e.role === r))); return { k: r, target: 1, label: `Hire someone for ${roleName(r)}` }; }, cur: q => S.staff.some(e => e.role === q.k) ? 1 : 0 },
-  streak:   { ok: () => S.day > 2, make: () => ({ target: 3, label: 'Close 3 profitable days in a row' }), cur: () => S.streak },
-  morale:   { ok: () => S.staff.length >= 3 && avgMorale() < 75, make: () => ({ target: 80, label: 'Team morale average 80+' }), cur: () => Math.round(avgMorale()) },
-  sat:      { ok: () => S.customers >= 10 && S.sat < .8, make: () => ({ target: 85, label: 'Customer satisfaction 85%+', fmt: 'pct' }), cur: () => Math.round(S.sat * 100) },
-  furn:     { ok: () => furnChoices().length > 0, make: () => { const k = pick(furnChoices()); return { k, target: count(k) + 1, label: `Place a ${CAT[k].n.toLowerCase()} (🔨 Build)` }; }, cur: q => count(q.k) },
-  campaign: { ok: () => S.day > 1, make: () => ({ target: S.campaigns + 1, label: 'Run a paid campaign (📣 Market)' }), cur: () => S.campaigns },
-  priv:     { ok: () => S.office >= 1 && hasFeat('walls') && !Object.keys(PRIV).length, make: () => ({ target: 1, label: 'Build a private office (🧱 walls + 🚪 door)' }), cur: () => Object.keys(PRIV).length ? 1 : 0 },
-  move:     { ok: () => !!nextOffice() && S.office < 4, make: () => ({ target: S.office + 1, label: `Move to the ${nextOffice().n}` }), cur: () => S.office },
-};
-function makeQuest(id) {
-  const Q = QUESTS[id]; if (Q.ok && !Q.ok()) return null;
-  const q = { id, ...Q.make() };
-  if (Q.cur(q) >= q.target) return null;
-  const cash = Math.round((300 + payroll() / 30 * 1.5 + mrr() * .1) / 50) * 50;
-  q.reward = Math.random() < .7 ? { cash } : { buzz: 12 };
-  return q;
-}
-function refillQuests() {
-  if (!arcade()) return;
-  let tries = 0;
-  while (S.quests.length < 3 && tries++ < 30) {
-    const id = pick(Object.keys(QUESTS));
-    if (S.quests.some(q => q.id === id)) continue;
-    const q = makeQuest(id); if (q) S.quests.push(q);
-  }
-  renderGoals();
-}
-const rewardText = r => r.cash ? '+' + money(r.cash) : `+${r.buzz} buzz`;
-function claimQuest(i) {
-  const q = S.quests[i]; if (!q || QUESTS[q.id].cur(q) < q.target) return;
-  if (q.reward.cash) S.cash += q.reward.cash; else S.buzz += q.reward.buzz;
-  sfx('cash');
-  S.quests.splice(i, 1); S.qdone++;
-  celebrate('🎯 Goal complete!', `${q.label} · ${rewardText(q.reward)}`);
-  log(`🎯 Goal complete: ${esc(q.label)} (${rewardText(q.reward)}).`);
-  refillQuests(); save();
-}
 function startChallenge(c) { S.challenge = c; renderGoals(); toast('⏱️ Challenge started: ' + esc(c.label)); }
 const CHALLENGE_CUR = { rush: c => S.customers - c.base, sprint: c => S.version - c.base, press: () => Math.round(S.quality) };
 function checkChallenge(dayEnd) {
@@ -1322,14 +1273,9 @@ function renderGoals() {
   let h = tr ? `<div class="quest timed"><div class="qt"><span>${tr.ic} ${esc(tr.goal)}</span><em class="rw">by day ${tr.days}</em></div></div>` : '';
   h += c ? `<div class="quest timed"><div class="qt"><span>⏱️ ${esc(c.label)}</span><em class="rw">${c.reward ? '+' + money(c.reward) : '+' + c.buzz + ' buzz'}</em></div>
     <div class="bar"><i data-bar="chB" style="background:var(--warn)"></i></div><div class="qv"><span data-v="chV"></span> · <span data-v="chT"></span></div></div>` : '';
-  h += S.quests.map((q, i) => `<div class="quest${tipQ === q.id ? ' tipopen' : ''}" data-q="${i}" title="Click for tips"><div class="qt"><span>${esc(q.label)}</span><em class="rw">${rewardText(q.reward)}</em></div>
-    <div class="bar"><i data-bar="q${i}" style="background:var(--sky)"></i></div><div class="qv" data-v="qv${i}"></div>
-    <button class="btn" data-claim="${i}" hidden>🎁 Claim reward</button>${tipQ === q.id ? goalTipHTML(q) : ''}</div>`).join('');
-  h = nextHTML() + storyHTML() + h;
-  goalsBox.innerHTML = h || '<p class="note">New goals are on the way.</p>';
-  document.getElementById('gcount').textContent = S.qdone ? `${S.qdone} done` : '';
+  h = nextHTML() + storyHTML() + errandHTML() + h;
+  goalsBox.innerHTML = h || '<p class="note">Nothing pending. Grow at your own pace.</p>';
 }
-goalsBox.addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b) { if (tipQ === S.quests[+b.dataset.claim]?.id) tipQ = null; claimQuest(+b.dataset.claim); } });
 document.querySelectorAll('[data-fold]').forEach(h => {
   const k = h.dataset.fold, box = h.parentElement;
   h.addEventListener('click', () => { ui.fold[k] = !ui.fold[k]; box.classList.toggle('fold', ui.fold[k]); saveUI(); });
@@ -1710,6 +1656,36 @@ const I18N = {"it":{"New game":"Nuova partita","Continue":"Continua","Challenges
 // Strings added after the first dictionary, one block per release (easier to review and to merge).
 const I18N_V20 = {
  "es": {
+  "Nothing pending. Grow at your own pace.": "Nada pendiente. Crece a tu ritmo.",
+  "The flower shop next door had a bad month. Put two new plants, lamps or shelves in your office and I will call it even.": "La florería de al lado tuvo un mal mes. Pon dos plantas, lámparas o estantes nuevos en tu oficina y quedamos a mano.",
+  "New decoration in the office": "Decoración nueva en la oficina",
+  "My editor wants news, not promises. Ship something new and the front page is yours.": "Mi editor quiere noticias, no promesas. Lanza algo nuevo y la portada es tuya.",
+  "Launch a new version": "Lanza una versión nueva",
+  "They laughed at your last version over there. I would like them to stop.": "Allá se rieron de tu última versión. Me gustaría que dejaran de hacerlo.",
+  "Product quality": "Calidad del producto",
+  "My shops ask who else uses you. Bring me a few more names.": "Mis tiendas preguntan quién más te usa. Tráeme unos nombres más.",
+  "New customers": "Clientes nuevos",
+  "A friend of mine needs a job. Fine, several friends. Can you hire one more person?": "Un amigo necesita trabajo. Bueno, varios amigos. ¿Puedes contratar a una persona más?",
+  "Hire one more person": "Contrata a una persona más",
+  "The people in my buildings talk. Make your customers a little happier and I will put in a good word.": "La gente de mis edificios conversa. Deja a tus clientes un poco más contentos y hablaré bien de ti.",
+  "My boss only trusts three good days in a row. Show me three and I will sign anything.": "Mi jefe solo confía en tres días buenos seguidos. Muéstrame tres y firmo lo que sea.",
+  "Your people look tired. Cheer them up and dinner is on me.": "Tu gente se ve cansada. Anímalos y la cena la pongo yo.",
+  "Team morale": "Ánimo del equipo",
+  "I know every harbour in the world and nothing about this town. Walk around and tell me what you find.": "Conozco todos los puertos del mundo y nada de esta ciudad. Recórrela y cuéntame qué encuentras.",
+  "Hidden corners discovered": "Rincones ocultos descubiertos",
+  "Count on me": "Cuenta conmigo",
+  "You have {} days.": "Tienes {} días.",
+  "In return": "A cambio",
+  "I found somebody else. No hard feelings.": "Encontré a otra persona. Sin rencores.",
+  "Errand done": "Encargo cumplido",
+  "Waiting for you": "Te está esperando",
+  "{} pieces of furniture placed": "{} muebles instalados",
+  "Furnish the new floor?": "¿Amoblar el piso nuevo?",
+  "This is what a floor like this usually needs. You can move or sell everything later.": "Esto es lo que suele necesitar un piso así. Después puedes mover o vender todo.",
+  "Furnish it ({})": "Amoblarlo ({})",
+  "Leave it empty": "Dejarlo vacío",
+  "Total": "Total",
+  "Idea for “Compare with baseline”": "Idea de “Comparar con la base”",
   "Price increase:": "Alza de precio:",
   "{} customers left": "Se fueron {} clientes",
   "Raise the price for current customers?": "¿Subirles el precio a los clientes actuales?",
@@ -2298,7 +2274,7 @@ const I18N_V20 = {
   "Later": "Después",
   "news from town": "noticias de la ciudad",
   "Whole city": "Toda la ciudad",
-  "Prototype v22 · progress is saved in this browser": "Prototipo v22 · el progreso se guarda en este navegador",
+  "Prototype v23 · progress is saved in this browser": "Prototipo v23 · el progreso se guarda en este navegador",
   "Compare a change": "Comparar un cambio",
   "Compare with baseline": "Comparar con la base",
   "Change one thing. I'll run it through the same 100 futures, so the difference comes from your change and not from luck.": "Cambia una cosa. La pasaré por los mismos 100 futuros, así la diferencia viene de tu cambio y no de la suerte.",
@@ -2991,10 +2967,6 @@ function vals() {
   if (S.last) Object.assign(V, { lrev: money(S.last.rev), lcogs: money(-S.last.cogs), lsal: money(-S.last.sal), lrent: money(-S.last.rent), lmkt: money(-(S.last.mkt || 0)), lloan: money(-S.last.loan), ltax: money(-S.last.tax), lnet: money(S.last.net) });
   const B = { dev: S.devProg / dc * 100, pol: S.polish / dc * 100, cov: S.coverage * 100, goal: v / GOAL * 100 };
   for (const a of actors) { const e = a.emp; V['j_' + e.id] = jobOf(e); V['s_' + e.id] = a.status(); V['E_' + e.id] = Math.round(e.energy); V['M_' + e.id] = Math.round(e.morale); B['e_' + e.id] = e.energy; B['m_' + e.id] = e.morale; }
-  S.quests.forEach((q, i) => {
-    const cur = QUESTS[q.id].cur(q), f = q.fmt === 'money' ? money : q.fmt === 'pct' ? (n => n + '%') : (n => Math.round(n).toLocaleString('en-US'));
-    V['qv' + i] = `${f(Math.min(cur, q.target))} / ${f(q.target)}`; B['q' + i] = cur / q.target * 100;
-  });
   if (S.challenge) { const c = S.challenge, cur = CHALLENGE_CUR[c.k](c); V.chV = c.k === 'press' ? `quality ${cur}/${c.target}` : `${Math.max(0, cur)}/${c.target}`; V.chT = timeLeft(c); B.chB = c.k === 'press' ? cur / c.target * 100 : cur / c.target * 100; }
   return [V, B];
 }
@@ -3045,46 +3017,6 @@ function flowTick() {   // keep the chip under Cash and the open panel up to dat
 }
 document.getElementById('flowChip').addEventListener('click', e => { e.stopPropagation(); openWin('flow'); });
 
-// =====================================================================
-// GOAL TIPS: click a goal to see how to get there, based on the company's own numbers.
-// =====================================================================
-let tipQ = null;
-const tipBtn = (w, t) => `<button class="btn sec" data-w2="${w}">${t}</button>`;
-const QTIPS = {
-  streak: () => {
-    const f = flows(), fair = fairPrice(), out = [];
-    out.push(f.net >= 0
-      ? `Right now you bring in +${money(f.tin)} and spend −${money(f.tout)} a day: that is already profitable. Avoid new fixed costs (hires, a bigger office) for three days and the streak comes by itself.`
-      : `Right now you bring in +${money(f.tin)} and spend −${money(f.tout)} a day. You need about +${money(-f.net)} more per day, or the same amount less in costs.`);
-    if (S.price < fair * .9) out.push(`Your price (${money(S.price)}) is below the fair price for your quality (about ${money(fair)}). New customers would accept a higher one.`);
-    if (f.big) out.push(`Your biggest cost is ${f.big.l.toLowerCase()} (−${money(f.big.v)} a day). Don't add to it until revenue catches up.`);
-    out.push('Campaigns, tests and furniture are paid once and do not break the streak. Only the 6 PM close counts.');
-    return [out, tipBtn('flow', '💸 See the money flow')];
-  },
-  cust: () => [[`Leads come from buzz (${Math.round(S.buzz)} now). A paid campaign gives buzz right away.`, 'Sales people turn waiting leads into customers; without them only a few buy on their own.', `A price close to the fair price (about ${money(fairPrice())}) converts more leads.`], tipBtn('market', '📣 Open Market')],
-  mrr: () => [['MRR is what all your customers pay in a month. A new price only counts for new customers.', `Your price is ${money(S.price)} and the fair price for your quality is about ${money(fairPrice())}.`, 'Keeping customers matters too: good quality and support lower churn.'], tipBtn('market', '📣 Open Market')],
-  ship: () => [['The blue bar in Product is the next release. Building roles fill it; more of them fill it faster.', 'Designers polish the release so quality jumps more when it ships.'], tipBtn('product', '🛠️ Open Product')],
-  quality: () => [['Quality goes up with every release, so keep shipping.', 'Designers make each jump bigger. Whiteboards and planning meetings improve problem solving, which also helps.'], tipBtn('product', '🛠️ Open Product')],
-  team: () => [['Everyone needs a desk: buy one in Office, then hire in Hiring.', 'Salaries are paid every day. Check the money flow before you hire.'], tipBtn('hire', '🧑‍💼 Open Hiring')],
-  role: q => [[`Open Hiring and pick a ${roleName(q.k)} candidate. New candidates arrive every 2 days.`, 'More stars means more work done, and a higher salary.'], tipBtn('hire', '🧑‍💼 Open Hiring')],
-  morale: () => [['Coffee machines, sofas and plants near desks lift morale.', "Long meetings drain people: keep stand-ups short. A raise helps someone who's struggling."], tipBtn('build', '🏢 Open Office')],
-  sat: () => [[`Satisfaction comes from product quality and support. Support coverage now: ${Math.round(S.coverage * 100)}%.`, 'Hire support people so customers get answers, and keep shipping releases.'], tipBtn('hire', '🧑‍💼 Open Hiring')],
-  furn: () => [['Buy it in the Office catalog, then place it with 🔨 Build. Work and decor items only help the desks inside their circle.'], tipBtn('build', '🏢 Open Office')],
-  campaign: () => [[`A paid campaign costs ${money(campaignCost())} and gives buzz right away. Buzz brings leads every day.`], tipBtn('market', '📣 Open Market')],
-  priv: () => [['Open 🔨 Build, surround a desk with walls and add a door. Glass walls count too.'], tipBtn('build', '🏢 Open Office')],
-  move: () => [['The Office window lists what the next office needs (team, MRR, profit…) and the moving cost.'], tipBtn('build', '🏢 Open Office')],
-};
-function goalTipHTML(q) {
-  const t = QTIPS[q.id]; if (!t) return '';
-  const [lines, btn] = t(q);
-  return `<div class="qtip">${lines.map(l => `<p>💡 ${l}</p>`).join('')}${btn || ''}</div>`;
-}
-goalsBox.addEventListener('click', e => {
-  const w = e.target.closest('[data-w2]'); if (w) { openWin(w.dataset.w2); return; }
-  if (e.target.closest('[data-claim]') || e.target.closest('.qtip')) return;
-  const q = e.target.closest('.quest[data-q]'); if (!q) return;
-  const id = S.quests[+q.dataset.q]?.id; tipQ = tipQ === id ? null : id; sfx('click'); renderGoals();
-});
 function refresh() {
   if (!S) return;
   const [V, B] = vals();
@@ -3096,10 +3028,6 @@ function refresh() {
   flowTick(); dockTick();
   document.querySelectorAll('[data-req]').forEach(el => { const k = el.dataset.req, n = +el.dataset.n; el.classList.toggle('ok', k === 'cash' ? S.cash >= n : REQ[k].ok(n)); });
   document.querySelectorAll('[data-move]').forEach(el => el.disabled = !canMove() || S.cash < moveCost(nextOffice()));
-  S.quests.forEach((q, i) => {
-    const done = QUESTS[q.id].cur(q) >= q.target, b = goalsBox.querySelector(`[data-claim="${i}"]`);
-    if (b && b.hidden === done) { b.hidden = !done; b.closest('.quest').classList.toggle('done', done); }
-  });
   checkChallenge(false);
   // dock badges: a gentle nudge toward what needs attention
   const badge = (k, on) => { on = on && mentorOn(); const b = document.querySelector(`[data-badge=${k}]`); if (b.hidden === on) b.hidden = !on; };
@@ -3154,7 +3082,7 @@ winLayer.addEventListener('click', e => {
     case 'raiseprice': canRaise() ? raiseDlg() : toast('First set a price above what they pay today.'); return;
     case 'buyhq': town(); buyDlg(hqProp(S.office).i); return;
     case 'vfl': setFloor(+t.dataset.k); return;
-    case 'addfl': modal('🏢 What is the new floor for?', Object.values(FKIND).map(k => `<p>${k.ic} <b>${k.n}</b>. <span>${k.d}</span></p>`).join(''), [...Object.entries(FKIND).map(([k, q]) => ({ t: q.n, cost: flCost(), f: () => addFloor(k) })), { t: 'Not now', sec: true }]); return;
+    case 'addfl': modal('🏢 What is the new floor for?', Object.values(FKIND).map(k => `<p>${k.ic} <b>${k.n}</b>. <span>${k.d}</span></p>`).join(''), [...Object.entries(FKIND).map(([k, q]) => ({ t: q.n, cost: flCost(), f: () => { addFloor(k); kitDlg(k); } })), { t: 'Not now', sec: true }]); return;
     case 'delfl': deskCount() - topDesks() < S.staff.length ? modal('Close the top floor?', '<p>There are not enough desks on the other floors for everybody. Move the desks first.</p>', [{ t: 'Got it' }]) : modal('Close the top floor?', '<p>Everything that is still up there gets sold at half price, and you stop paying for it.</p>', [{ t: 'Close it', f: dropFloor }, { t: 'Keep it', sec: true }]); return;
     case 'buildmode': build.on ? exitBuild() : enterBuild(); return;
     case 'buy': buyItem(el.dataset.k); return;
@@ -5061,7 +4989,7 @@ function showCredits() {
     <p><b>Sound & music</b><br>Created live in your browser by the game's own code. No recordings or third-party samples.</p>
     <p><b>Numbers</b><br>Costs, taxes and market benchmarks are approximate public ranges, simplified for the game. They are not financial, tax or legal advice.</p>
     <p><b>Translations</b><br>Written for this game. Spotted a mistake? Tell the developer.</p>
-    <p><b>Community contributors</b><br>Italian translation: <span data-notr>pacartos-dot</span></p>
+    <p><b>Community contributors</b><br>Italian translation: <span data-notr>pacartos-dot</span><br><span>Idea for “Compare with baseline”</span>: <span data-notr>playdrop-thibaut</span></p>
     <details><summary>License texts</summary><pre data-notr>Pixelarticons · Copyright (c) 2019 Gerrit Halfmann
 three.js · Copyright (c) 2010-2021 three.js authors
 
@@ -7318,11 +7246,21 @@ function storyHTML() {
   if (!storyOn()) return stageOn() ? stageHTML() : '';
   if (S.story.end || S.story.ch >= STORY.length) return `<div class="chap"><small>The story</small><h4>${S.story.end === 'sold' ? 'A clean exit' : 'Independent'}</h4><div class="cg">Reach a $10M valuation<em>${money(valuation())}</em></div></div>`;
   const C = STORY[S.story.ch], f = (v, u) => u === '$' ? money(v) : v + (u || '');
-  return `<div class="chap"><small>Chapter ${S.story.ch + 1} of ${STORY.length}</small><h4>${C.t}</h4>${goalRows(C.g, f)}${opensHTML()}</div>`;
+  return `<div class="chap"><small>Chapter ${S.story.ch + 1} of ${STORY.length}</small><h4>${C.t}</h4>${goalRows(C.g, f, i => { const P = goalPay(); return P.ok[i] ? '' : `<em class="rw">+${money(P.v)}</em>`; })}${opensHTML()}</div>`;
 }
 let storySig = '';
+// every goal of the chapter pays the moment you reach it; the amount is set when the chapter starts, so it cannot be waited for
+function goalPay() {
+  const s = S.story, G = STORY[s.ch].g; if (s.pay?.ch === s.ch) return s.pay;
+  const old = !s.pay && S.day > 1; return s.pay = { ch: s.ch, v: Math.round((300 + payroll() / 30 * 1.5 + mrr() * .1) / 25) * 50, ok: G.map(([, cur, n]) => old && cur() >= n) };   // a game from before this rule is not paid again
+}
+function goalCheck() {
+  if (!storyOn() || S.story.end || S.story.ch >= STORY.length) return; const P = goalPay();
+  STORY[S.story.ch].g.forEach(([l, cur, n], i) => { if (P.ok[i] || cur() < n) return; P.ok[i] = true; S.cash += P.v; sfx('cash'); toast(`🎯 <span>${l}</span> · +${money(P.v)}`, 'good'); log(`🎯 <span>${l}</span> · +${money(P.v)}`); dirty = true; });
+}
 function storyTick() {   // cheap: only redraws the card when a number on it changes
-  const h = nextHTML() + storyHTML(); if (h !== storySig) { storySig = h; renderGoals(); }
+  goalCheck(); errandTick();
+  const h = nextHTML() + storyHTML() + errandHTML(); if (h !== storySig) { storySig = h; renderGoals(); }
   storyCheck(); stageCheck();
 }
 
@@ -7448,7 +7386,7 @@ function stageCheck() {
   if (!stageOn() || modalQ.length || tutOn()) return; const a = S.stage || 0; while ((S.stage || 0) < STAGES.length - 1 && STAGES[S.stage || 0].g.every(([, cur, n]) => cur() >= n)) S.stage = (S.stage || 0) + 1;
   if ((S.stage || 0) > a) { log(`🧭 <span>${STAGES[S.stage].t}</span>`); showOpens(S.stage); renderGoals(); cityDirty = true; save(); }
 }
-const goalRows = (G, f) => G.map(([l, cur, n, u]) => { const v = Math.max(0, cur()), ok = v >= n; return `<div class="cg${ok ? ' ok' : ''}"><span>${l}</span><em>${f(Math.min(v, n), u)} / ${f(n, u)}</em></div>`; }).join('');
+const goalRows = (G, f, rw = () => '') => G.map(([l, cur, n, u], i) => { const v = Math.max(0, cur()), ok = v >= n; return `<div class="cg${ok ? ' ok' : ''}"><span>${l}</span><em>${f(Math.min(v, n), u)} / ${f(n, u)}</em>${rw(i)}</div>`; }).join('');
 const stageHTML = () => { const C = STAGES[stageI()]; return `<div class="chap"><small>Stage ${stageI() + 1} of ${STAGES.length}</small><h4>${C.t}</h4>${goalRows(C.g, (v, u) => u === '$' ? money(v) : v + (u || ''))}${opensHTML()}</div>`; };
 
 // =====================================================================
@@ -7466,6 +7404,20 @@ const viewFl = st => { if (st !== S || !S) return 0; if (vfS !== S) { vfS = S; v
 const flOf = e => seatFurn(e.desk)?.fl || 0, flBoost = e => S.fk && FKIND[S.fk[flOf(e)]]?.r.includes(e.role) ? .08 : 0, flRest = () => S.fk && Object.values(S.fk).includes('rest') ? 5 : 0;
 const canFloor = () => !S.trial && flN() < FL_MAX[S.office];
 function setFloor(n) { n = clamp(n, 0, flN() - 1); if (n === vf) return; vf = n; worldDirty = true; if (build.hold) { build.hold.fl = n; updateGhost(); } sfx('pop'); dirty = true; syncFloors(); }
+const FKIT = { make: ['board', 'server', 'coffee', 'shelf', 'plant', 'plant'], sell: ['booth', 'copier', 'coffee', 'plant', 'plant'], rest: ['sofa', 'sofa', 'coffee', 'arcade', 'ping', 'snacks', 'plant', 'plant'] };
+function floorKit(k) {   // what a floor like this needs, only with things this office can already have
+  const seats = Math.max(0, Math.min(k === 'rest' ? 1 : FL_DESK[S.office], deskCap() - deskCount()));
+  return [...Array(seats).fill('desk'), ...FKIT[k].filter(q => (CAT[q].lvl || 0) <= S.office && (CAT[q].cat !== 'Work' || hasFeat('work')))];
+}
+function furnish(k, free) {
+  const top = flN() - 1; let paid = 0, n = 0;
+  for (const q of floorKit(k)) { const c = free ? 0 : CAT[q].cost; if (S.cash < c) continue; const g = autoPlace(S, { k: q, id: S.fid, r: 0, fl: top }); if (!g || (g.fl || 0) !== top) continue; S.fid++; S.furn.push(g); S.cash -= c; paid += c; n++; }
+  layoutChanged(); worldDirty = true; cityDirty = true; log(`${FKIND[k].ic} <span>${`${n} pieces of furniture placed`}</span>${paid ? ` · ${money(-paid)}` : ''}`); return n;
+}
+function kitDlg(k) {   // casual: it comes furnished. Everybody else decides, and pays
+  if (propLv() === 0) { furnish(k, true); return; } const L = floorKit(k), n = {}; L.forEach(q => n[q] = (n[q] || 0) + 1); const cost = L.reduce((t, q) => t + CAT[q].cost, 0);
+  modal(`${FKIND[k].ic} <span>Furnish the new floor?</span>`, `<p>This is what a floor like this usually needs. You can move or sell everything later.</p>${Object.entries(n).map(([q, c]) => kvs(`${CAT[q].ic} <span>${CAT[q].n}</span>`, `${c} × ${money(CAT[q].cost)}`)).join('')}${kvs('Total', money(cost))}`, [{ t: `Furnish it (${money(cost)})`, cost, f() { furnish(k); } }, { t: 'Leave it empty', sec: true }]);
+}
 function addFloor(k) {
   S.cash -= flCost(); (S.fk ||= {})[flN()] = k; S.floors = flN() + 1; act('floor', S.floors); rebuildSolid(); vf = S.floors - 1; vfS = S; layoutChanged(); cityDirty = true;
   log(`${FKIND[k].ic} Opened a new floor: <b>${FKIND[k].n}</b>.`); setTimeout(() => celebrate(`${FKIND[k].ic} New floor!`, FKIND[k].n), 400); syncFloors();
@@ -7715,18 +7667,51 @@ function meetFolk(s) {   // one choice, only once: help today or help forever
     { t: f.b[0], sec: true, f() { s.c = 'b'; (S.world.pk ||= {})[f.b[2]] = f.b[3]; PBC = {}; log(`🤝 <span>${f.n}</span>: <span>${f.b[1]}</span>`); toast(`🤝 ${f.b[1]}`, 'good'); } }], `🤝 <span>${f.job}</span>`);
   const m = modalQ[modalQ.length - 1]; m.html += `<div class="two"><p><b>${f.a[0]}</b><small>${f.a[1]}</small></p><p><b>${f.b[0]}</b><small>${f.b[1]}</small></p></div>`; if (modalQ.length === 1) showModal();
 }
+// ---------- errands: about a week after you meet somebody they come back with a small job. Do it and they also give you the help you did not choose. ----------
+const decoN = () => S.furn.filter(f => CAT[f.k].cat === 'Decor').length, ERR_DAYS = 12;
+const ERRANDS = {   // l = the goal, cur = progress, n = target when it starts, go = where to do it
+  rosa:  { say: 'The flower shop next door had a bad month. Put two new plants, lamps or shelves in your office and I will call it even.', l: () => 'New decoration in the office', cur: decoN, n: () => decoN() + 2, b: 'Open Office', go: () => goWin('build') },
+  nico:  { say: 'My editor wants news, not promises. Ship something new and the front page is yours.', l: () => 'Launch a new version', cur: () => S.version, n: () => S.version + 1, b: 'Open Product', go: () => goWin('product') },
+  ben:   { say: 'They laughed at your last version over there. I would like them to stop.', l: () => 'Product quality', ok: () => S.quality < 88, cur: () => Math.round(S.quality), n: () => Math.round(S.quality) + 6, b: 'Open Product', go: () => goWin('product') },
+  amara: { say: 'My shops ask who else uses you. Bring me a few more names.', l: () => 'New customers', cur: () => S.customers, n: () => S.customers + Math.max(4, Math.ceil(S.customers * .1)), b: 'Open Market', go: () => goWin('market') },
+  kai:   { say: 'A friend of mine needs a job. Fine, several friends. Can you hire one more person?', l: () => 'Hire one more person', ok: () => S.staff.length < deskCap(), cur: () => S.staff.length, n: () => S.staff.length + 1, b: 'Open Hiring', go: () => goWin('hire') },
+  olga:  { say: 'The people in my buildings talk. Make your customers a little happier and I will put in a good word.', l: () => 'Customer satisfaction', u: '%', ok: () => S.customers >= 5 && S.sat < .9, cur: () => Math.round(S.sat * 100), n: () => Math.min(95, Math.round(S.sat * 100) + 5), b: 'Open Product', go: () => goWin('product') },
+  theo:  { say: 'My boss only trusts three good days in a row. Show me three and I will sign anything.', l: () => 'Profitable days in a row', ok: () => S.streak < 3, cur: () => S.streak, n: () => 3, b: 'Open Finance', go: () => goWin('finance') },
+  lin:   { say: 'Your people look tired. Cheer them up and dinner is on me.', l: () => 'Team morale', ok: () => avgMorale() < 88, cur: () => Math.round(avgMorale()), n: () => Math.round(avgMorale()) + 6, b: 'Open Office', go: () => goWin('build') },
+  bruno: { say: 'I know every harbour in the world and nothing about this town. Walk around and tell me what you find.', l: () => 'Hidden corners discovered', ok: () => spots().filter(s => !s.o && distOpen(s.k)).length >= 2, cur: foundN, n: () => foundN() + 2, b: 'Show me on the map', go: () => goCity(null) },
+};
+const errOn = () => exOpen() ? (S.world.x || []).find(s => s.e?.st === 'on') : null, errGift = s => FOLK[s.v][s.c === 'b' ? 'a' : 'b'][1];
+function errandDay() {   // one at a time, and never in the first days of a friendship
+  if (!exOpen() || tutOn() || S.over || errOn()) return;
+  const s = spots().find(s => s.t === 'folk' && s.c && S.day >= (s.e ? s.e.st === 'wait' ? s.e.d : 1e9 : Math.max(s.o + 6, (S.world.eg || 0) + 4)) && (!ERRANDS[s.v].ok || ERRANDS[s.v].ok())); if (!s) return;
+  const E = ERRANDS[s.v], f = FOLK[s.v];
+  sceneModal('f_' + s.v, E.say, [{ t: 'Count on me', f() { s.e = { st: 'on', b: E.cur(), n: E.n(), d: S.day + ERR_DAYS }; log(`🤝 <span>${f.n}</span>: <span>${E.l()}</span>`); renderGoals(); cityDirty = true; } }, { t: 'Not now', sec: true, f() { s.e = { st: 'wait', d: S.day + 8 }; } }], `🤝 <span>${f.n}</span>`);
+  const m = modalQ[modalQ.length - 1]; m.html += `<div class="two"><p><b>${E.l()}</b><small>${`You have ${ERR_DAYS} days.`}</small></p><p><b>In return</b><small>${errGift(s)}</small></p></div>`; if (modalQ.length === 1) showModal();
+}
+function errandTick() {
+  const s = errOn(); if (!s) return; const E = ERRANDS[s.v], f = FOLK[s.v];
+  if (E.cur() >= s.e.n) {
+    s.e.st = 'ok'; S.world.eg = S.day; if (s.c === 'b') f.a[2](); else { (S.world.pk ||= {})[f.b[2]] = f.b[3]; PBC = {}; }
+    celebrate(`🤝 <span>${f.n}</span>`, `<span>${errGift(s)}</span>`); log(`🤝 <span>${f.n}</span>: <span>${errGift(s)}</span>`); dirty = true; cityDirty = true; save();
+  } else if (S.day > s.e.d) { s.e.st = 'no'; S.world.eg = S.day; toast(`🤝 <span>${f.n}</span>: <span>I found somebody else. No hard feelings.</span>`); cityDirty = true; save(); }
+}
+function errandHTML() {
+  const s = errOn(); if (!s) return ''; const E = ERRANDS[s.v], u = E.u || '', a = Math.max(0, E.cur()), abs = E.u || s.v === 'ben' || s.v === 'lin' || s.v === 'theo', v = abs ? `${a}${u} / ${s.e.n}${u}` : `${Math.max(0, a - s.e.b)} / ${s.e.n - s.e.b}`;
+  return `<div class="quest timed"><div class="qt"><span>🤝 <span>${FOLK[s.v].n}</span></span><em class="rw">${`${Math.max(0, s.e.d - S.day)} days left`}</em></div><div class="cg"><span>${E.l()}</span><em>${v}</em></div><button type="button" class="btn sec" data-erg>${E.b}</button></div>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-erg]')) { const s = errOn(); sfx('pop'); s && ERRANDS[s.v].go()(); } });
 const spotPins = () => !exOpen() ? [] : spots().filter(s => distOpen(s.k)).map(s => ({ id: 'sp:' + s.i, c: 'pr sp' + (s.o ? ' ok' : ''), x: s.x, y: { center: 9, tech: 7 }[s.k] || 5, z: s.z, h: `<i class="pi" style="font-style:normal">${!s.o ? '❓' : s.t === 'folk' ? '🤝' : s.t === 'sec' ? SECRETS[s.v].ic : '🔍'}</i><div><b>${!s.o ? 'Hidden corner' : s.t === 'folk' ? FOLK[s.v].n : s.t === 'sec' ? SECRETS[s.v].n : 'A small surprise'}</b></div>` }));
 function spotCard(i) {
   const s = spots()[i]; if (!s) return ''; const D = DIST[s.k].n;
   if (!s.o) { const no = exWhy(); return `<h3>❓ <span>Hidden corner</span></h3><p class="note">${D}</p><p>You cannot see what is under the fog from here. Somebody has to go.</p><p class="note">${propLv() === 2 ? 'One walk a day. The founder stops working for the rest of the day.' : 'One walk a day. It makes the founder a little tired.'}</p>${no ? `<p class="pno">${no}</p>` : `<button class="btn go" data-ex="${s.i}">🧭 Go and look</button>`}`; }
-  if (s.t === 'folk') { const f = FOLK[s.v], c = f[s.c || 'a']; return `<h3>🤝 <span>${f.n}</span></h3><p class="note">${f.job}</p><p>${f.say}</p>${s.c ? `<p class="note"><b>${c[0]}</b> · <span>${c[1]}</span></p>` : `<button class="btn go" data-meet="${s.i}">Talk</button>`}`; }
+  if (s.t === 'folk') { const f = FOLK[s.v], c = f[s.c || 'a']; return `<h3>🤝 <span>${f.n}</span></h3><p class="note">${f.job}</p><p>${f.say}</p>${s.c ? `<p class="note"><b>${c[0]}</b> · <span>${c[1]}</span></p>${s.e?.st === 'ok' ? `<p class="note"><b>Errand done</b> · <span>${errGift(s)}</span></p>` : s.e?.st === 'on' ? `<p class="note"><b>Waiting for you</b> · <span>${ERRANDS[s.v].l()}</span></p>` : ''}` : `<button class="btn go" data-meet="${s.i}">Talk</button>`}`; }
   if (s.t === 'sec') { const q = SECRETS[s.v]; return `<h3>${q.ic} <span>${q.n}</span></h3><p class="note">${D}</p><p>${q.d}</p><p class="note">${q.r}</p>`; }
   return `<h3>🔍 <span>A small surprise</span></h3><p class="note">${D}</p><p>${FINDS[s.v][0]}</p>`;
 }
 const worldCode = () => S.world ? (S.world.seed >>> 0).toString(36).toUpperCase().padStart(7, '0') : '', readCode = c => { c = String(c || '').trim(); if (!/^[0-9a-z]{4,7}$/i.test(c)) return null; const n = parseInt(c, 36); return n < 2 ** 32 ? n | 0 : null; };
 function worldHTML() {
   if (!town()) return ''; const F = exOpen() ? spots().filter(s => s.o && s.t === 'folk') : [];
-  return `${exOpen() ? `<div class="clist"><div><span>Corners discovered</span><b>${foundN()} / ${spots().length}</b></div>${F.map(s => `<div><span>${FOLK[s.v].n}</span><b>${s.c === 'b' ? FOLK[s.v].b[1] : '✔'}</b></div>`).join('')}</div>` : ''}<p class="note"><span>World code</span>: <b data-notr>${worldCode()}</b>. <span>A friend who types it in a new game gets the same city.</span></p><button class="btn sec" data-wc>📋 <span>Copy the code</span></button>`;
+  return `${exOpen() ? `<div class="clist"><div><span>Corners discovered</span><b>${foundN()} / ${spots().length}</b></div>${F.map(s => `<div><span>${FOLK[s.v].n}</span><b>${s.c === 'b' || s.e?.st === 'ok' ? FOLK[s.v].b[1] : '✔'}</b></div>`).join('')}</div>` : ''}<p class="note"><span>World code</span>: <b data-notr>${worldCode()}</b>. <span>A friend who types it in a new game gets the same city.</span></p><button class="btn sec" data-wc>📋 <span>Copy the code</span></button>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ex],[data-meet],[data-wc]'); if (!b || !S) return;
